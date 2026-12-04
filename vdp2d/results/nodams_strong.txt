@@ -1,0 +1,29 @@
+# vdp2d_simulations.jl, task nodams_strong, 2026-12-03 17:53, Julia 1.13.4, 4 threads
+configuration: (mu = 1.0, eout = 0.2, ein = [-0.46, -0.4], enest = [-0.02, 0.02], dams = false, efr = 0.5, r0 = 0.02, h = 0.02, efine = 0.01, emax = 0.1, fine = 0.15, theta = 0.3, strong = true, nontransverse = false)
+boundary of X:
+  alpha +0.2: crosses the ray at x = 2.89523, 991 vertices (spacing 0.02), entrance, margins edge 0.1076 vertex 0.1044, encloses the cycle: true
+firewalls:
+  alpha -0.46: crosses the ray at x = 0.15063, 47 vertices (spacing 0.02), exit, margins edge 0.3190 vertex 0.4937, encloses the cycle: false
+  alpha -0.4: crosses the ray at x = 0.62926, 203 vertices (spacing 0.02), exit, margins edge 0.3615 vertex 0.4068, encloses the cycle: false
+  alpha -0.02: crosses the ray at x = 1.93839, 1385 vertices (spacing 0.01), exit, margins edge 0.0098 vertex 0.0190, encloses the cycle: false
+  alpha +0.02: crosses the ray at x = 2.08092, 1476 vertices (spacing 0.01), entrance, margins edge 0.0089 vertex 0.0084, encloses the cycle: true
+triangulation: 94194 vertices, 281514 edges, 187321 triangles (curves 1 s, mesh 17 s)
+boundary of X: 1065 edges (74 vertices inserted), on Gamma_0.2: true; entrance margins: edges 0.1059, vertices 0.1044; two-sided edges: 0
+  firewall alpha -0.46 (exit): 94 mesh edges, violations: edges 0, vertices 0
+  firewall alpha -0.4 (exit): 406 mesh edges, violations: edges 0, vertices 0
+  firewall alpha -0.02 (exit): 1385 mesh edges, violations: edges 0, vertices 0
+  firewall alpha +0.02 (entrance): 1476 mesh edges, violations: edges 0, vertices 0
+strongly accumulating multivector field: 184195 nontrivial multivectors (accumulating: 184279), 184195 nontrivial dual multivectors; exit cells 0, entrance cells 2130; 6252 couplings; rounds of the iteration K = 1; all conditions verified: true; disconnected multivectors: 0 (4 s)
+multivector field: 563029 cells, 184195 multivectors (with one triangle: 183309, with two: 885, more: 1); largest [2242, 2, 2, 2, 2] triangles; the equilibrium's: 2242 triangles (4 s)
+  largest multivector other than the equilibrium's: 2 triangles
+Morse sets: 5 (2 s)
+  1: 53337 triangles, 162872 cells, Conley index over GF(2) 1,1,0; distance from the equilibrium 1.512 to 2.914, largest distance from the limit cycle 0.089; contains the limit cycle (400 of 400 points)
+  2: 62131 triangles, 185414 cells, Conley index over GF(2) 0,0,0; distance from the equilibrium 0.493 to 2.743, largest distance from the limit cycle 1.441
+  3: 53193 triangles, 159168 cells, Conley index over GF(2) 0,0,0; distance from the equilibrium 1.550 to 3.773, largest distance from the limit cycle 0.960
+  4: 16418 triangles, 48942 cells, Conley index over GF(2) 0,0,0; distance from the equilibrium 0.114 to 0.774, largest distance from the limit cycle 1.553
+  5: 2242 triangles, 6633 cells, Conley index over GF(2) 0,0,1; distance from the equilibrium 0.003 to 0.179, largest distance from the limit cycle 1.534; contains the equilibrium
+  connection: Morse set 2 -> Morse set 1
+  connection: Morse set 3 -> Morse set 1
+  connection: Morse set 4 -> Morse set 2
+  connection: Morse set 5 -> Morse set 4
+total time: 119 s

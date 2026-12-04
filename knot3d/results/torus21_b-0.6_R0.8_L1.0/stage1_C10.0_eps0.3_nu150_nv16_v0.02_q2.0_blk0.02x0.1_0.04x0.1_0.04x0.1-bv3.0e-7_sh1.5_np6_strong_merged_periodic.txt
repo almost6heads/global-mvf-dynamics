@@ -1,0 +1,16 @@
+loaded stage1_C10.0_eps0.3_nu150_nv16_v0.02_q2.0_blk0.02x0.1_0.04x0.1_0.04x0.1-bv3.0e-7_sh1.5_np6_strong_merged.jld2: 1984631 cells, 416852 multivectors, 4 Morse sets (mesh 15 s, multivector field 37 s); recomputed multivectors, Morse sets, and Conley indices agree with the file: true
+M_K = M1: 130746 cells, 25464 tets, CI(GF2) [1, 1, 0, 0]
+(L): homology over Q [1, 1, 0, 0], |mo M_K| = 0 (14 s)
+C: 20720 multivectors, largest [28, 17, 16, 16, 15] tets (1 s)
+orientation: flow along increasing parameter at 4000 of 4000 polygon points
+parameter: max distance of a barycenter to K 0.223 (1 s)
+G_C: 110040 edges, 6707 (6.1%) point backward along K
+  p =  3: sizes [8077, 3302, 9341]; (C2) true, (C3) true, (C4) false (failing start multivectors per C_i: [0, 6, 1])
+  p =  4: sizes [5051, 5567, 2444, 7658]; (C2) true, (C3) true, (C4) true
+  p =  6: sizes [2024, 6053, 2541, 761, 4524, 4817]; (C2) true, (C3) true, (C4) true
+  p =  8: sizes [1136, 3915, 3972, 1595, 358, 2086, 4402, 3256]; (C2) true, (C3) true, (C4) true
+cyclic checks: 5 s
+(D): min over C of v.f/|f| = -0.4018, failing multivectors 40 (1 s)
+total 81 s
+(D) best direction: min over C 0.2254, failing 0; largest diameter of B_V 0.393 (20 s)
+(D) Lyapunov argument: |F| at the equilibria [0.416, 1.033, 1.033]; M_K tets have barycenter |F| <= 0.296; orbit length 12.18

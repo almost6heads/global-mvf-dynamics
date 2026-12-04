@@ -1,0 +1,11 @@
+# Run data of the comparison computations of the knot example (8 to 19 MB
+# each). They are recomputed by knot3d_simulations.jl comparison, and only
+# their reports are part of the repository.
+knot3d/results/comparison/**/*.jld2
+# Views saved by the interactive scripts
+ch3d/results/ch3d_view_*.png
+knot3d/results/paper/*_view_*.png
+# Serialized runs in the old format of Julia's Serialization library
+*.jls
+# System files
+.DS_Store

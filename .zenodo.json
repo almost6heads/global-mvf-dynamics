@@ -1,0 +1,29 @@
+{
+  "title": "Global dynamics via multivector fields on Lefschetz complexes: Code and data",
+  "upload_type": "software",
+  "description": "<p>Code and data accompanying the paper <em>Global dynamics via multivector fields on Lefschetz complexes</em> by Justin Thorpe and Thomas Wanner.</p><p>The repository contains the Julia programs and the computed data which reproduce every number and figure of Section 2 of the paper. Three examples illustrate how a flow induces a canonical finest multivector field on an arbitrary cellular decomposition of a region in phase space: A Galerkin approximation of the Cahn-Hilliard equation with fifteen equilibria, the van der Pol oscillator with a strongly rotating focus, and a three-dimensional flow whose attracting periodic orbit is a trefoil knot. For each of them, the finest Morse decomposition and the Conley indices of its Morse sets are computed with the Julia package ConleyDynamics.jl, and for the periodic orbits all hypotheses of the periodic-orbit criterion of the paper are verified, up to the sampling of the vector field.</p>",
+  "creators": [
+    {
+      "name": "Thorpe, Justin",
+      "affiliation": "George Mason University"
+    },
+    {
+      "name": "Wanner, Thomas",
+      "affiliation": "George Mason University",
+      "orcid": "0000-0003-3294-0366"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "combinatorial multivector field",
+    "Lefschetz complex",
+    "isolating block",
+    "Conley index",
+    "Morse decomposition",
+    "periodic orbit",
+    "Cahn-Hilliard equation",
+    "van der Pol oscillator",
+    "Julia"
+  ],
+  "version": "v1.0.0"
+}

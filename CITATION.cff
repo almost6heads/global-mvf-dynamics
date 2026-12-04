@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Global dynamics via multivector fields on Lefschetz complexes: Code and data"
+type: software
+version: v1.0.0
+license: MIT
+repository-code: "https://github.com/almost6heads/global-mvf-dynamics"
+authors:
+  - family-names: Thorpe
+    given-names: Justin
+    affiliation: George Mason University
+  - family-names: Wanner
+    given-names: Thomas
+    affiliation: George Mason University
+    orcid: "https://orcid.org/0000-0003-3294-0366"
+keywords:
+  - combinatorial multivector field
+  - Lefschetz complex
+  - isolating block
+  - Conley index
+  - Morse decomposition
+  - periodic orbit
+preferred-citation:
+  type: article
+  title: "Global dynamics via multivector fields on Lefschetz complexes"
+  authors:
+    - family-names: Thorpe
+      given-names: Justin
+    - family-names: Wanner
+      given-names: Thomas
+  journal: "Submitted for publication"
+  year: 2026

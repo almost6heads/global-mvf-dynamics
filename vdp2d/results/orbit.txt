@@ -1,0 +1,18 @@
+# vdp2d_simulations.jl, task orbit, 2026-12-03 17:52, Julia 1.13.4, 4 threads
+mu = 1; equilibrium (0, 0), eigenvalues ComplexF64[0.5 - 0.866025im, 0.5 + 0.866025im]; rotation rate / expansion rate = 1.7321
+limit cycle: period 6.6630, crosses the positive x-axis near x = 2.009, clockwise
+the trace of the linearization of f_alpha at the origin vanishes at alpha = arctan(-mu/2) = -0.4636
+periodic orbits of f_alpha on the ray {y = 0, x > 0} (spacing 0.01):
+  alpha -0.46: x = 0.15089, exit, encloses the limit cycle: false, distance to it 1.4171
+  alpha -0.45: x = 0.29163, exit, encloses the limit cycle: false, distance to it 1.3091
+  alpha -0.40: x = 0.62927, exit, encloses the limit cycle: false, distance to it 1.0373
+  alpha -0.30: x = 1.02628, exit, encloses the limit cycle: false, distance to it 0.6828
+  alpha -0.20: x = 1.35205, exit, encloses the limit cycle: false, distance to it 0.3828
+  alpha -0.10: x = 1.67140, exit, encloses the limit cycle: false, distance to it 0.1420
+  alpha -0.05: x = 1.83613, exit, encloses the limit cycle: false, distance to it 0.0577
+  alpha -0.02: x = 1.93839, exit, encloses the limit cycle: false, distance to it 0.0200
+  alpha +0.02: x = 2.08092, entrance, encloses the limit cycle: true, distance to it 0.0165
+  alpha +0.05: x = 2.19417, entrance, encloses the limit cycle: true, distance to it 0.0356
+  alpha +0.10: x = 2.39933, entrance, encloses the limit cycle: true, distance to it 0.0576
+  alpha +0.20: x = 2.89523, entrance, encloses the limit cycle: true, distance to it 0.0886
+total time: 5 s

@@ -1,0 +1,1 @@
+max |F| on cl M_K (samples) 0.5340; min dist equilibria to M_K vertices 0.179

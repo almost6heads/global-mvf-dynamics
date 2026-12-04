@@ -1,0 +1,7 @@
+loaded stage1_C10.0_eps0.3_nu150_nv16_v0.02_q2.0_blk0.02x0.1_0.04x0.1_0.04x0.1-bv3.0e-7_sh1.5_np6_strong.jld2: 1984631 cells, 416852 multivectors, 4 Morse sets (mesh 15 s, multivector field 37 s); recomputed multivectors, Morse sets, and Conley indices agree with the file: true
+round 1: 0 small cycles in M_K
+result: 416852 multivectors (before 416852), strongly accumulating: true, disconnected multivectors: 0, 4 Morse sets
+  M1   tets=25464   CI=[1, 1, 0, 0]   eqs=Int64[] knot pts 400/400
+  M2   tets=50      CI=[0, 1, 0, 0]   eqs=[1] knot pts 0/400
+  M3   tets=51      CI=[0, 0, 1, 0]   eqs=[2] knot pts 0/400
+  M4   tets=55      CI=[0, 0, 1, 0]   eqs=[3] knot pts 0/400

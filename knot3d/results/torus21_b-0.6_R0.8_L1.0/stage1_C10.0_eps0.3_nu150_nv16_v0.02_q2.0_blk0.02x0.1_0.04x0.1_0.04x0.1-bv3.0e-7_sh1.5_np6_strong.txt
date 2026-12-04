@@ -1,0 +1,26 @@
+stage 1, (p,q) = (2,1), C = 10.0, eps=0.3 shells=1.5:0.08 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6
+tube eps=0.30 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.3607
+block eq 1 (x=0.806, index 1) a=0.020 b=0.100: 1344 triangles, mixed 0, min |cos| 0.496, maxvol 3.0e-07 (region 21)
+block eq 2 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.316, maxvol 3.0e-07 (region 22)
+block eq 3 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.318, maxvol 3.0e-07 (region 23)
+shell c=1.50 h=0.080: 38064 triangles, max cos(f,n) = -0.8821
+mesh: 457502 tets (tube 28892, rest 428610), 1984631 cells, 16.6 s
+  exterior tets with barycenter |F| in [0.30, 1.50): 263703
+  exterior tets with barycenter |F| in [1.50, Inf): 164032
+complex: 1984631 cells, 457502 tetrahedra
+strongly accumulating mvf (npts = 6): 416852 multivectors (accumulating: 420598), 416852 dual multivectors; exit cells 0, entrance cells 5600; 81300 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 30.7 s, strong mvf 3.7 s)
+mvf: 416852 multivectors, max tets per mv 177 (172.6 s)
+Morse sets: 4 (2.2 s), Conley indices (0.4 s)
+  M1   tets=25464   CI=[1, 1, 0, 0]   eqs=Int64[]      (index Int64[]) knot pts 400/400
+  M2   tets=50      CI=[0, 1, 0, 0]   eqs=[1]          (index [1]) knot pts 0/400
+  M3   tets=51      CI=[0, 0, 1, 0]   eqs=[2]          (index [2]) knot pts 0/400
+  M4   tets=55      CI=[0, 0, 1, 0]   eqs=[3]          (index [2]) knot pts 0/400
+  knot points outside all Morse sets: 0/400
+  eq 1 (index 1): Morse set 2, its mv has 50 tets
+  eq 2 (index 2): Morse set 3, its mv has 51 tets
+  eq 3 (index 2): Morse set 4, its mv has 55 tets
+multivectors with tets in several regions: 0
+  M1: regions [1], tet barycenter |F| range 0.005-0.296
+  M2: regions [21], tet barycenter |F| range 0.416-0.416
+  M3: regions [22], tet barycenter |F| range 1.033-1.034
+  M4: regions [23], tet barycenter |F| range 1.033-1.034

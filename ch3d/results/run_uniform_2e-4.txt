@@ -1,0 +1,52 @@
+Cahn-Hilliard Galerkin system: lambda=36 mu=0.1 a=1 b=0.9
+ConleyDynamics 0.9.0, 4 threads
+Number of equilibria: 15
+   #      alpha1     alpha2     alpha3  index        energy   min|Re|
+   1   -0.963220   0.000000   0.000000      0     -2.905196    280.25
+   2    0.963220   0.000000  -0.000000      0     -2.905196    280.25
+   3    0.000000  -0.917632   0.000000      0     -2.393028    161.18
+   4    0.000000   0.917632  -0.000000      0     -2.393028    161.18
+   5    0.497436  -0.599497   0.174538      1     -1.890955    132.93
+   6    0.497436   0.599497  -0.174538      1     -1.890955    132.93
+   7   -0.497436  -0.599497  -0.174538      1     -1.890955    132.93
+   8   -0.497436   0.599497   0.174538      1     -1.890955    132.93
+   9   -0.000000  -0.000000  -0.797084      1     -0.510883     73.96
+  10   -0.000000   0.000000   0.797084      1     -0.510883     73.96
+  11   -0.151340  -0.177214   0.609222      2     -0.437356    147.46
+  12   -0.151340   0.177214  -0.609222      2     -0.437356    147.46
+  13    0.151340  -0.177214  -0.609222      2     -0.437356    147.46
+  14    0.151340   0.177214   0.609222      2     -0.437356    147.46
+  15   -0.000000   0.000000   0.000000      3     -0.000000    247.24
+Box half sides: (1.1577, 1.1053, 0.9666)
+Max. outward normal component on box faces: -1.2725e+02
+Mesh: uniform, maxvol 0.0002
+Mesh: 17390 vertices, 95203 tetrahedra, 423257 cells (1.7s)
+Max. normalized outward component on mesh boundary: -0.2083
+Multivector field: 88279 multivectors (6.1s)
+Morse sets: 11 (0.3s)
+Conley indices of the Morse sets (0.0s)
+Matching of equilibria (0.7s)
+   #    tets    cells  mvs                    centroid    diam  Conley index   equilibria (Morse index)
+   1       5       43    1  (-0.9600, 0.0076, 0.0026)  0.1659  [1, 0, 0, 0]   1 (0)
+   2      17      123    1  ( 0.0001,-0.9110, 0.0036)  0.2893  [1, 0, 0, 0]   3 (0)
+   3      10       65    1  (-0.5027,-0.6272,-0.1615)  0.2337  [0, 1, 0, 0]   7 (1)
+   4       3       31    1  ( 0.9397,-0.0172, 0.0196)  0.1840  [1, 0, 0, 0]   2 (0)
+   5      14       81    1  ( 0.4575,-0.6393, 0.1679)  0.4053  [0, 1, 0, 0]   5 (1)
+   6       9       75    1  (-0.0285, 0.9087, 0.0095)  0.2994  [1, 0, 0, 0]   4 (0)
+   7      20      125    1  ( 0.5245, 0.5627,-0.1928)  0.3833  [0, 1, 0, 0]   6 (1)
+   8       7       45    1  (-0.5268, 0.5826, 0.1751)  0.2189  [0, 1, 0, 0]   8 (1)
+   9      22       97    1  ( 0.1765, 0.1683, 0.5919)  0.3308  [0, 0, 1, 0]   14 (2)
+  10     143      641    1  ( 0.0940,-0.1623,-0.6196)  0.5020  [0, 0, 1, 0]   13 (2)
+  11       2        3    1  ( 0.0005, 0.0021,-0.0044)  0.1595  [0, 0, 0, 1]   15 (3)
+Equilibria not contained in any Morse set: [9, 10, 11, 12]
+Morse sets with more than one equilibrium: Int64[]
+Morse sets without equilibrium: Int64[]
+Morse sets which consist of a single multivector: 11 of 11
+Morse sets with exactly one equilibrium and the Conley index of a
+hyperbolic equilibrium of the same Morse index: 11 of 11
+  Equilibrium 9 (index 1) lies in multivector 72 with 652 cells (132 tetrahedra), Conley index [0, 0, 0, 0], other equilibria [12]
+  Equilibrium 10 (index 1) lies in multivector 724 with 944 cells (189 tetrahedra), Conley index [0, 0, 0, 0], other equilibria [11]
+  Equilibrium 11 (index 2) lies in multivector 724 with 944 cells (189 tetrahedra), Conley index [0, 0, 0, 0], other equilibria [10]
+  Equilibrium 12 (index 2) lies in multivector 72 with 652 cells (132 tetrahedra), Conley index [0, 0, 0, 0], other equilibria [9]
+Total time: 9.2s
+Saved results to ch3d/results/run_uniform_2e-4.jld2

@@ -1,0 +1,170 @@
+>>> KNOT_C=5 knot3d/runs/stage1.jl shells=0.85:0.05,1.5:0.08 strong=1 npts=6
+stage 1, (p,q) = (2,3), C = 5.0, shells=0.85:0.05,1.5:0.08 strong=1 npts=6
+tube eps=0.50 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.0809
+shell c=0.85 h=0.050: 71104 triangles, max cos(f,n) = -0.0106
+shell c=1.50 h=0.080: 38316 triangles, max cos(f,n) = -0.0509
+mesh: 1061495 tets (tube 121418, rest 940077), 4598741 cells, 41.7 s
+  exterior tets with barycenter |F| in [0.50, 0.85): 358922
+  exterior tets with barycenter |F| in [0.85, 1.50): 388408
+  exterior tets with barycenter |F| in [1.50, Inf): 168278
+multivectors with tets in several regions: 0
+  M1: regions [1], tet barycenter |F| range 0.004-0.521
+  M2: regions [3], tet barycenter |F| range 0.453-0.849
+  M3: regions [2], tet barycenter |F| range 0.933-1.046
+  M4: regions [4], tet barycenter |F| range 1.571-1.858
+  M5: regions [4], tet barycenter |F| range 1.653-1.996
+  M6: regions [4], tet barycenter |F| range 1.601-1.981
+stage 1, (p,q) = (2,3), C = 5.0, shells=0.85:0.05,1.5:0.08 strong=1 npts=6
+tube eps=0.50 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.0809
+shell c=0.85 h=0.050: 71104 triangles, max cos(f,n) = -0.0106
+shell c=1.50 h=0.080: 38316 triangles, max cos(f,n) = -0.0509
+mesh: 1061495 tets (tube 121418, rest 940077), 4598741 cells, 41.7 s
+  exterior tets with barycenter |F| in [0.50, 0.85): 358922
+  exterior tets with barycenter |F| in [0.85, 1.50): 388408
+  exterior tets with barycenter |F| in [1.50, Inf): 168278
+complex: 4598741 cells, 1061495 tetrahedra
+strongly accumulating mvf (npts = 6): 960153 multivectors (accumulating: 968868), 960153 dual multivectors; exit cells 0, entrance cells 5642; 202684 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 76.2 s, strong mvf 9.9 s)
+mvf: 960153 multivectors, max tets per mv 154 (435.1 s)
+Morse sets: 6 (4.3 s), Conley indices (8.0 s)
+  M1   tets=119927  CI=[1, 1, 0, 0]   eqs=Int64[]      (index Int64[]) knot pts 400/400
+  M2   tets=233131  CI=[0, 3, 0, 0]   eqs=[1, 2, 3]    (index [1, 1, 1]) knot pts 0/400
+  M3   tets=73      CI=[0, 0, 1, 0]   eqs=[4]          (index [2]) knot pts 0/400
+  M4   tets=81      CI=[0, 0, 1, 0]   eqs=[7]          (index [2]) knot pts 0/400
+  M5   tets=98      CI=[0, 0, 1, 0]   eqs=[6]          (index [2]) knot pts 0/400
+  M6   tets=154     CI=[0, 0, 1, 0]   eqs=[5]          (index [2]) knot pts 0/400
+  knot points outside all Morse sets: 0/400
+  eq 1 (index 1): Morse set 2, its mv has 50 tets
+  eq 2 (index 1): Morse set 2, its mv has 80 tets
+  eq 3 (index 1): Morse set 2, its mv has 81 tets
+  eq 4 (index 2): Morse set 3, its mv has 73 tets
+  eq 5 (index 2): Morse set 6, its mv has 154 tets
+  eq 6 (index 2): Morse set 5, its mv has 98 tets
+  eq 7 (index 2): Morse set 4, its mv has 81 tets
+multivectors with tets in several regions: 0
+  M1: regions [1], tet barycenter |F| range 0.004-0.521
+  M2: regions [3], tet barycenter |F| range 0.453-0.849
+  M3: regions [2], tet barycenter |F| range 0.933-1.046
+  M4: regions [4], tet barycenter |F| range 1.571-1.858
+  M5: regions [4], tet barycenter |F| range 1.653-1.996
+  M6: regions [4], tet barycenter |F| range 1.601-1.981
+>>> done in 516.1 s
+
+>>> KNOT_C=5 knot3d/analysis/merge_cycles.jl knot3d/results/stage1_C5.0_eps0.5_nu150_nv16_v0.02_q2.0_sh0.85-1.5_np6_strong.jld2 npts=6
+round 1: 1 small cycles in M_K, tets [32]
+round 2: 0 small cycles in M_K
+result: 960137 multivectors (before 960153), strongly accumulating: true, disconnected multivectors: 0, 6 Morse sets
+  M1   tets=119927  CI=[1, 1, 0, 0]   eqs=Int64[] knot pts 400/400
+  M2   tets=233131  CI=[0, 3, 0, 0]   eqs=[1, 2, 3] knot pts 0/400
+  M3   tets=73      CI=[0, 0, 1, 0]   eqs=[4] knot pts 0/400
+  M4   tets=81      CI=[0, 0, 1, 0]   eqs=[7] knot pts 0/400
+  M5   tets=98      CI=[0, 0, 1, 0]   eqs=[6] knot pts 0/400
+  M6   tets=154     CI=[0, 0, 1, 0]   eqs=[5] knot pts 0/400
+>>> done in 300.1 s
+
+>>> KNOT_BETA=-0.6 KNOT_C=10 KNOT_L=1 KNOT_PQ=2,1 KNOT_R=0.8 knot3d/runs/stage1.jl eps=0.3 shells=1.5:0.08 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6
+stage 1, (p,q) = (2,1), C = 10.0, eps=0.3 shells=1.5:0.08 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6
+tube eps=0.30 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.3607
+block eq 1 (x=0.806, index 1) a=0.020 b=0.100: 1344 triangles, mixed 0, min |cos| 0.496, maxvol 3.0e-07 (region 21)
+block eq 2 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.316, maxvol 3.0e-07 (region 22)
+block eq 3 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.318, maxvol 3.0e-07 (region 23)
+shell c=1.50 h=0.080: 38064 triangles, max cos(f,n) = -0.8821
+mesh: 457502 tets (tube 28892, rest 428610), 1984631 cells, 16.6 s
+  exterior tets with barycenter |F| in [0.30, 1.50): 263703
+  exterior tets with barycenter |F| in [1.50, Inf): 164032
+multivectors with tets in several regions: 0
+  M1: regions [1], tet barycenter |F| range 0.005-0.296
+  M2: regions [21], tet barycenter |F| range 0.416-0.416
+  M3: regions [22], tet barycenter |F| range 1.033-1.034
+  M4: regions [23], tet barycenter |F| range 1.033-1.034
+stage 1, (p,q) = (2,1), C = 10.0, eps=0.3 shells=1.5:0.08 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6
+tube eps=0.30 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.3607
+block eq 1 (x=0.806, index 1) a=0.020 b=0.100: 1344 triangles, mixed 0, min |cos| 0.496, maxvol 3.0e-07 (region 21)
+block eq 2 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.316, maxvol 3.0e-07 (region 22)
+block eq 3 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.318, maxvol 3.0e-07 (region 23)
+shell c=1.50 h=0.080: 38064 triangles, max cos(f,n) = -0.8821
+mesh: 457502 tets (tube 28892, rest 428610), 1984631 cells, 16.6 s
+  exterior tets with barycenter |F| in [0.30, 1.50): 263703
+  exterior tets with barycenter |F| in [1.50, Inf): 164032
+complex: 1984631 cells, 457502 tetrahedra
+strongly accumulating mvf (npts = 6): 416852 multivectors (accumulating: 420598), 416852 dual multivectors; exit cells 0, entrance cells 5600; 81300 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 30.7 s, strong mvf 3.7 s)
+mvf: 416852 multivectors, max tets per mv 177 (172.6 s)
+Morse sets: 4 (2.2 s), Conley indices (0.4 s)
+  M1   tets=25464   CI=[1, 1, 0, 0]   eqs=Int64[]      (index Int64[]) knot pts 400/400
+  M2   tets=50      CI=[0, 1, 0, 0]   eqs=[1]          (index [1]) knot pts 0/400
+  M3   tets=51      CI=[0, 0, 1, 0]   eqs=[2]          (index [2]) knot pts 0/400
+  M4   tets=55      CI=[0, 0, 1, 0]   eqs=[3]          (index [2]) knot pts 0/400
+  knot points outside all Morse sets: 0/400
+  eq 1 (index 1): Morse set 2, its mv has 50 tets
+  eq 2 (index 2): Morse set 3, its mv has 51 tets
+  eq 3 (index 2): Morse set 4, its mv has 55 tets
+multivectors with tets in several regions: 0
+  M1: regions [1], tet barycenter |F| range 0.005-0.296
+  M2: regions [21], tet barycenter |F| range 0.416-0.416
+  M3: regions [22], tet barycenter |F| range 1.033-1.034
+  M4: regions [23], tet barycenter |F| range 1.033-1.034
+>>> done in 213.2 s
+
+>>> KNOT_BETA=-0.6 KNOT_C=10 KNOT_L=1 KNOT_PQ=2,1 KNOT_R=0.8 knot3d/analysis/merge_cycles.jl knot3d/results/torus21_b-0.6_R0.8_L1.0/stage1_C10.0_eps0.3_nu150_nv16_v0.02_q2.0_blk0.02x0.1_0.04x0.1_0.04x0.1-bv3.0e-7_sh1.5_np6_strong.jld2 npts=6
+round 1: 0 small cycles in M_K
+result: 416852 multivectors (before 416852), strongly accumulating: true, disconnected multivectors: 0, 4 Morse sets
+  M1   tets=25464   CI=[1, 1, 0, 0]   eqs=Int64[] knot pts 400/400
+  M2   tets=50      CI=[0, 1, 0, 0]   eqs=[1] knot pts 0/400
+  M3   tets=51      CI=[0, 0, 1, 0]   eqs=[2] knot pts 0/400
+  M4   tets=55      CI=[0, 0, 1, 0]   eqs=[3] knot pts 0/400
+>>> done in 121.1 s
+
+>>> KNOT_C=5 knot3d/analysis/periodic_check.jl knot3d/results/stage1_C5.0_eps0.5_nu150_nv16_v0.02_q2.0_sh0.85-1.5_np6_strong_merged.jld2 arclength=1
+loaded
+M_K = M1: 594066 cells, 119927 tets, CI(GF2) [1, 1, 0, 0]
+(L): homology over Q [1, 1, 0, 0], |mo M_K| = 0 (38 s)
+C: 112681 multivectors, largest [32, 18, 17, 15, 15] tets (2 s)
+orientation: flow along increasing parameter at 0 of 4000 polygon points
+parameter: max distance of a barycenter to K 0.223 (5 s)
+G_C: 638503 edges, 10787 (1.7%) point backward along K
+  p =  3: sizes [38190, 36299, 38192]; (C2) true, (C3) true, (C4) false (failing start multivectors per C_i: [1, 2, 0])
+  p =  4: sizes [21694, 34124, 34679, 22184]; (C2) true, (C3) true, (C4) true
+  p =  6: sizes [19128, 19062, 17628, 18671, 18670, 19522]; (C2) true, (C3) true, (C4) true
+  p =  8: sizes [18776, 2918, 26178, 7946, 8363, 26316, 2999, 19185]; (C2) true, (C3) true, (C4) true
+cyclic checks: 112 s
+(D): min over C of v.f/|f| = -0.0116, failing multivectors 1 (3 s)
+total 301 s
+(D) best direction: min over C 0.5294, failing 0; largest diameter of B_V 0.398 (91 s)
+(D) Lyapunov argument: |F| at the equilibria [0.603, 0.603, 0.603, 1.0, 1.833, 1.833, 1.833]; M_K tets have barycenter |F| <= 0.521; orbit length 18.79
+>>> done in 395.9 s
+
+>>> KNOT_BETA=-0.6 KNOT_C=10 KNOT_L=1 KNOT_PQ=2,1 KNOT_R=0.8 knot3d/analysis/periodic_check.jl knot3d/results/torus21_b-0.6_R0.8_L1.0/stage1_C10.0_eps0.3_nu150_nv16_v0.02_q2.0_blk0.02x0.1_0.04x0.1_0.04x0.1-bv3.0e-7_sh1.5_np6_strong_merged.jld2
+loaded
+M_K = M1: 130746 cells, 25464 tets, CI(GF2) [1, 1, 0, 0]
+(L): homology over Q [1, 1, 0, 0], |mo M_K| = 0 (14 s)
+C: 20720 multivectors, largest [28, 17, 16, 16, 15] tets (1 s)
+orientation: flow along increasing parameter at 4000 of 4000 polygon points
+parameter: max distance of a barycenter to K 0.223 (1 s)
+G_C: 110040 edges, 6707 (6.1%) point backward along K
+  p =  3: sizes [8077, 3302, 9341]; (C2) true, (C3) true, (C4) false (failing start multivectors per C_i: [0, 6, 1])
+  p =  4: sizes [5051, 5567, 2444, 7658]; (C2) true, (C3) true, (C4) true
+  p =  6: sizes [2024, 6053, 2541, 761, 4524, 4817]; (C2) true, (C3) true, (C4) true
+  p =  8: sizes [1136, 3915, 3972, 1595, 358, 2086, 4402, 3256]; (C2) true, (C3) true, (C4) true
+cyclic checks: 5 s
+(D): min over C of v.f/|f| = -0.4018, failing multivectors 40 (1 s)
+total 81 s
+(D) best direction: min over C 0.2254, failing 0; largest diameter of B_V 0.393 (20 s)
+(D) Lyapunov argument: |F| at the equilibria [0.416, 1.033, 1.033]; M_K tets have barycenter |F| <= 0.296; orbit length 12.18
+>>> done in 104.9 s
+
+>>> KNOT_C=5 knot3d/analysis/paper_numbers.jl 
+>>> done in 4.2 s
+
+>>> KNOT_BETA=-0.6 KNOT_C=10 KNOT_L=1 KNOT_PQ=2,1 KNOT_R=0.8 knot3d/analysis/paper_numbers.jl 
+>>> done in 5.4 s
+
+>>> KNOT_C=5 knot3d/analysis/paper_maxF.jl knot3d/results/stage1_C5.0_eps0.5_nu150_nv16_v0.02_q2.0_sh0.85-1.5_np6_strong_merged.jld2
+loaded stage1_C5.0_eps0.5_nu150_nv16_v0.02_q2.0_sh0.85-1.5_np6_strong_merged.jld2: 4598741 cells, 960137 multivectors, 6 Morse sets (mesh 35 s, multivector field 95 s); recomputed multivectors, Morse sets, and Conley indices agree with the file: true
+>>> done in 144.5 s
+
+>>> KNOT_BETA=-0.6 KNOT_C=10 KNOT_L=1 KNOT_PQ=2,1 KNOT_R=0.8 knot3d/analysis/paper_maxF.jl knot3d/results/torus21_b-0.6_R0.8_L1.0/stage1_C10.0_eps0.3_nu150_nv16_v0.02_q2.0_blk0.02x0.1_0.04x0.1_0.04x0.1-bv3.0e-7_sh1.5_np6_strong_merged.jld2
+loaded stage1_C10.0_eps0.3_nu150_nv16_v0.02_q2.0_blk0.02x0.1_0.04x0.1_0.04x0.1-bv3.0e-7_sh1.5_np6_strong_merged.jld2: 1984631 cells, 416852 multivectors, 4 Morse sets (mesh 15 s, multivector field 38 s); recomputed multivectors, Morse sets, and Conley indices agree with the file: true
+>>> done in 63.3 s
+
+>>> KNOT_BETA=-0.6 KNOT_C=10 KNOT_L=1 KNOT_PQ=2,1 KNOT_R=0.8 knot3d/analysis/connection_c5.jl knot3d/results/torus21_b-0.6_R0.8_L1.0/stage1_C10.0_eps0.3_nu150_nv16_v0.02_q2.0_blk0.02x0.1_0.04x0.1_0.04x0.1-bv3.0e-7_sh1.5_np6_strong_merged.jld2
+loaded stage1_C10.0_eps0.3_nu150_nv16_v0.02_q2.0_blk0.02x0.1_0.04x0.1_0.04x0.1-bv3.0e-7_sh1.5_np6_strong_merged.jld2: 1984631 cells, 416852 multivectors, 4 Morse sets (mesh 15 s, multivector field 37 s); recomputed multivectors, Morse sets, and Conley indices agree with the file: true
+>>> done in 63.3 s

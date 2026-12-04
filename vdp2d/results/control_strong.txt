@@ -1,0 +1,12 @@
+# vdp2d_simulations.jl, task control_strong, 2026-12-03 17:52, Julia 1.13.4, 4 threads
+configuration: (mu = 1.0, eout = 0.2, ein = Float64[], enest = Float64[], dams = false, efr = 0.5, r0 = 0.02, h = 0.02, efine = 0.01, emax = 0.1, fine = 0.15, theta = 0.3, strong = true, nontransverse = false)
+boundary of X:
+  alpha +0.2: crosses the ray at x = 2.89523, 991 vertices (spacing 0.02), entrance, margins edge 0.1076 vertex 0.1044, encloses the cycle: true
+firewalls:
+triangulation: 7615 vertices, 21847 edges, 14233 triangles (curves 1 s, mesh 7 s)
+boundary of X: 995 edges (4 vertices inserted), on Gamma_0.2: true; entrance margins: edges 0.1076, vertices 0.1044; two-sided edges: 0
+strongly accumulating multivector field: 1 nontrivial multivectors (accumulating: 1), 1 nontrivial dual multivectors; exit cells 0, entrance cells 1990; 28464 couplings; rounds of the iteration K = 1; all conditions verified: true; disconnected multivectors: 0 (1 s)
+multivector field: 43695 cells, 1 multivectors (with one triangle: 0, with two: 0, more: 1); largest [14233] triangles; the equilibrium's: 14233 triangles (1 s)
+Morse sets: 1 (1 s)
+  1: 14233 triangles, 43695 cells, Conley index over GF(2) 1,0,0; distance from the equilibrium 0.002 to 3.773, largest distance from the limit cycle 1.551; contains the equilibrium and the limit cycle (400 of 400 points)
+total time: 28 s

@@ -1,0 +1,32 @@
+# vdp2d_simulations.jl, task refined_strong, 2026-12-03 17:59, Julia 1.13.4, 4 threads
+configuration: (mu = 1.0, eout = 0.2, ein = [-0.46, -0.4], enest = [-0.02, 0.02], dams = true, efr = 0.5, r0 = 0.02, h = 0.01, efine = 0.005, emax = 0.05, fine = 0.15, theta = 0.3, strong = true, nontransverse = false)
+boundary of X:
+  alpha +0.2: crosses the ray at x = 2.89523, 1981 vertices (spacing 0.01), entrance, margins edge 0.1530 vertex 0.1518, encloses the cycle: true
+firewalls:
+  alpha -0.46: crosses the ray at x = 0.15089, 94 vertices (spacing 0.01), exit, margins edge 0.3819 vertex 0.4768, encloses the cycle: false
+  alpha -0.4: crosses the ray at x = 0.62927, 405 vertices (spacing 0.01), exit, margins edge 0.3755 vertex 0.4034, encloses the cycle: false
+  alpha -0.02: crosses the ray at x = 1.93839, 1385 vertices (spacing 0.01), exit, margins edge 0.0098 vertex 0.0190, encloses the cycle: false
+  alpha +0.02: crosses the ray at x = 2.08092, 1476 vertices (spacing 0.01), entrance, margins edge 0.0089 vertex 0.0084, encloses the cycle: true
+dams:
+  annulus -0.46 -> -0.4: beta -0.2000, 190 points (spacing 0.01, length 1.887), entrance, margins edge 0.1384 vertex 0.2035 start 0.2438; downstream firewall still exit
+  annulus -0.4 -> -0.02: beta -0.0100, 2192 points (spacing 0.005, length 10.956), entrance, margins edge 0.0047 vertex 0.0098 start 0.0142; downstream firewall still exit
+  annulus +0.2 -> +0.02: beta +0.0100, 844 points (spacing 0.005, length 4.214), exit, margins edge 0.0049 vertex 0.0047 start 0.0117; downstream firewall still entrance
+  inner dam: equilibrium (r0 = 0.02) -> -0.46: beta -0.2300, 95 points (spacing 0.005, length 0.469), entrance, margins edge 0.0997 vertex 0.2385
+triangulation: 293236 vertices, 877693 edges, 584458 triangles (curves 3 s, mesh 96 s)
+boundary of X: 2012 edges (31 vertices inserted), on Gamma_0.2: true; entrance margins: edges 0.1530, vertices 0.1518; two-sided edges: 0
+  firewall alpha -0.46 (exit): 188 mesh edges, violations: edges 0, vertices 0
+  firewall alpha -0.4 (exit): 815 mesh edges, violations: edges 0, vertices 0
+  firewall alpha -0.02 (exit): 2981 mesh edges, violations: edges 0, vertices 0
+  firewall alpha +0.02 (entrance): 3130 mesh edges, violations: edges 0, vertices 0
+  dam beta -0.2000: 381 mesh edges, violations: edges 0, vertices 0
+  dam beta -0.0100: 2390 mesh edges, violations: edges 0, vertices 0
+  dam beta +0.0100: 996 mesh edges, violations: edges 0, vertices 0
+  dam beta -0.2300: 94 mesh edges, violations: edges 0, vertices 0
+strongly accumulating multivector field: 582490 nontrivial multivectors (accumulating: 582721), 582490 nontrivial dual multivectors; exit cells 0, entrance cells 4024; 3936 couplings; rounds of the iteration K = 1; all conditions verified: true; disconnected multivectors: 0 (16 s)
+multivector field: 1755387 cells, 582490 multivectors (with one triangle: 580953, with two: 1536, more: 1); largest [433, 2, 2, 2, 2] triangles; the equilibrium's: 433 triangles (16 s)
+  largest multivector other than the equilibrium's: 2 triangles
+Morse sets: 2 (3 s)
+  1: 159045 triangles, 483246 cells, Conley index over GF(2) 1,1,0; distance from the equilibrium 1.512 to 2.915, largest distance from the limit cycle 0.089; contains the limit cycle (400 of 400 points)
+  2: 433 triangles, 1249 cells, Conley index over GF(2) 0,0,1; distance from the equilibrium 0.002 to 0.043, largest distance from the limit cycle 1.532; contains the equilibrium
+  connection: Morse set 2 -> Morse set 1
+total time: 548 s
