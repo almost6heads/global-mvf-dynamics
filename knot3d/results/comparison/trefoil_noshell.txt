@@ -1,0 +1,29 @@
+Morse decomposition, (p,q) = (2,3), C = 5.0, shells=1.5:0.08 strong=1 npts=6 name=trefoil_noshell subdir=comparison
+tube eps=0.50 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.0809
+shell c=1.50 h=0.080: 38316 triangles, max cos(f,n) = -0.0509
+mesh: 574219 tets (tube 110985, rest 463234), 2489795 cells, 19.6 s
+  exterior tets with barycenter |F| in [0.50, 1.50): 269908
+  exterior tets with barycenter |F| in [1.50, Inf): 166444
+complex: 2489795 cells, 574219 tetrahedra
+strongly accumulating mvf (npts = 6): 515983 multivectors (accumulating: 520757), 515983 dual multivectors; exit cells 0, entrance cells 5468; 116472 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 38.0 s, strong mvf 4.9 s)
+mvf: 515983 multivectors, max tets per mv 1414 (218.7 s)
+Morse sets: 5 (2.2 s), Conley indices (6.1 s)
+  M1   tets=109884  CI=[1, 1, 0, 0]   eqs=Int64[]      (index Int64[]) knot pts 400/400
+  M2   tets=183227  CI=[0, 2, 0, 0]   eqs=[1, 2, 3, 4] (index [1, 1, 1, 2]) knot pts 0/400
+  M3   tets=69      CI=[0, 0, 1, 0]   eqs=[7]          (index [2]) knot pts 0/400
+  M4   tets=75      CI=[0, 0, 1, 0]   eqs=[6]          (index [2]) knot pts 0/400
+  M5   tets=112     CI=[0, 0, 1, 0]   eqs=[5]          (index [2]) knot pts 0/400
+  knot points outside all Morse sets: 0/400
+  eq 1 (index 1): Morse set 2, its mv has 1414 tets
+  eq 2 (index 1): Morse set 2, its mv has 1414 tets
+  eq 3 (index 1): Morse set 2, its mv has 1414 tets
+  eq 4 (index 2): Morse set 2, its mv has 1414 tets
+  eq 5 (index 2): Morse set 5, its mv has 112 tets
+  eq 6 (index 2): Morse set 4, its mv has 75 tets
+  eq 7 (index 2): Morse set 3, its mv has 69 tets
+multivectors with tets in several regions: 0
+  M1: regions [1], tet barycenter |F| range 0.004-0.529
+  M2: regions [2], tet barycenter |F| range 0.455-1.457
+  M3: regions [3], tet barycenter |F| range 1.674-2.003
+  M4: regions [3], tet barycenter |F| range 1.668-1.882
+  M5: regions [3], tet barycenter |F| range 1.620-1.912

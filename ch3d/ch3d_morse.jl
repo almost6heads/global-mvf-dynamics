@@ -4,18 +4,18 @@
 # The complete pipeline for one run of the Cahn-Hilliard example in
 # Section 2.1 of the paper:
 #
-#   1. equilibria and attracting box,
-#   2. TetGen mesh of the box (uniform or refined near the poles),
-#   3. flow-induced multivector field via create_spatial_mvf
+#   1. the equilibria and the attracting box,
+#   2. a TetGen mesh of the box (uniform or refined near the poles),
+#   3. the flow-induced multivector field via create_spatial_mvf
 #      (over-approximated dynamical transitions by sampling, followed by
-#      the merging of locally closed hulls, Theorem thm:dyntrans),
-#   4. Morse sets via morse_sets and their Conley indices via
-#      conley_index (both from ConleyDynamics 0.7.24, over GF(2)),
-#   5. matching of Morse sets and equilibria, and for every equilibrium
+#      the merging of locally closed hulls, Theorem 4.4),
+#   4. the Morse sets via morse_sets and their Conley indices via
+#      conley_index (over GF(2)),
+#   5. the matching of Morse sets and equilibria, and for every equilibrium
 #      outside all Morse sets the multivector containing it, together
 #      with its Conley index (this is the explanation of the 95k run in
 #      the paper),
-#   6. saving the mesh and the Morse sets for ch3d_figures.jl.
+#   6. the mesh and the Morse sets are saved for ch3d_figures.jl.
 #
 
 using ConleyDynamics
@@ -49,8 +49,15 @@ printed, and saves the results to `savefile` if one is given.
 """
 function ch3d_morse_decomposition(p::CHParams; maxvol::Float64,
                                   polevol::Float64=0.0, savefile=nothing)
+    #
+    # The Morse decomposition for one mesh
+    #
+
     io = IOBuffer()
-    out(args...) = (print(io, args...); print(args...))
+    function out(args...)
+        print(io, args...)
+        print(args...)
+    end
     outf(fmt, args...) = out(Printf.format(Printf.Format(fmt), args...))
     ttotal = time()
 
@@ -63,7 +70,9 @@ function ch3d_morse_decomposition(p::CHParams; maxvol::Float64,
 
     eqs = ch3d_equilibria(p)
     out("Number of equilibria: ", length(eqs), "\n")
-    eqbuf = IOBuffer(); print_equilibria(eqbuf, eqs, p); out(String(take!(eqbuf)))
+    eqbuf = IOBuffer()
+    print_equilibria(eqbuf, eqs, p)
+    out(String(take!(eqbuf)))
     R = ch3d_box(p)
     outf("Box half sides: (%.4f, %.4f, %.4f)\n", R...)
     outf("Max. outward normal component on box faces: %.4e\n",
@@ -118,8 +127,9 @@ function ch3d_morse_decomposition(p::CHParams; maxvol::Float64,
               for k in eachindex(ms)]
     outf("Matching of equilibria (%.1fs)\n", time() - t0)
 
-    # number of multivectors in a Morse set; create_spatial_mvf lists only
-    # multivectors with more than one cell, the remaining cells are singletons
+    # The number of multivectors in a Morse set: create_spatial_mvf lists
+    # only multivectors with more than one cell, and the remaining cells
+    # are singletons
     nmv(M) = length(unique(get(cell2mv, c, 0) for c in M if haskey(cell2mv, c))) +
              count(c -> !haskey(cell2mv, c), M)
     outf("%4s %7s %8s %4s  %26s %7s  %-14s %s\n", "#", "tets", "cells", "mvs",
@@ -164,7 +174,7 @@ function ch3d_morse_decomposition(p::CHParams; maxvol::Float64,
     # 6. Save the results for the figures
 
     if savefile !== nothing
-        # plain arrays only (see ch3d_load in ch3d_figures.jl): the Morse set
+        # Plain arrays only (see ch3d_load in ch3d_figures.jl): the Morse set
         # of every tetrahedron (0: none) instead of the cells of the Morse sets
         tetms = zeros(Int16, size(tets, 2))
         for (k, M) in enumerate(ms), c in M

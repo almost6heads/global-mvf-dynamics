@@ -4,7 +4,7 @@
 knot3d/results/comparison/**/*.jld2
 # Views saved by the interactive scripts
 ch3d/results/ch3d_view_*.png
-knot3d/results/paper/*_view_*.png
+knot3d/results/*_view_*.png
 # Serialized runs in the old format of Julia's Serialization library
 *.jls
 # System files

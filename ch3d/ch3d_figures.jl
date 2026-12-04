@@ -1,14 +1,14 @@
 #
 # ch3d_figures.jl
 #
-# Creates the two panels of Figure fig:ch3d in Section 2.1 of the paper
+# Creates the two panels of Figure 1 in Section 2.1 of the paper
 # from the saved pole run (results/run_pole_3e-4_2e-5.jld2, written by
 # ch3d_simulations.jl). Run from the top folder of the repository with
 #
 #     julia --project=. ch3d/ch3d_figures.jl
 #
 # Output: results/ch3d_lambda36_a.{pdf,png} and
-# results/ch3d_lambda36_b.{pdf,png}, the two panels of Figure fig:ch3d.
+# results/ch3d_lambda36_b.{pdf,png}, the two panels of Figure 1.
 #
 # What is shown:
 #   * every Morse set as the translucent boundary surface of the union of
@@ -106,6 +106,10 @@ smooth curves. Returns pairs `(index, points)`.
 function unstable_orbits(p::CHParams, eqs; nangles::Int=6, dt::Float64=2e-4,
                          tmax::Float64=4.0, eps::Float64=1e-3,
                          ds::Float64=2e-3)
+    #
+    # Orbits in the unstable manifolds
+    #
+
     orbits = Vector{Tuple{Int,Vector{Point3f}}}()
     f(z) = ch3d_vf(z, p)
     for e in eqs
@@ -119,8 +123,10 @@ function unstable_orbits(p::CHParams, eqs; nangles::Int=6, dt::Float64=2e-4,
             z = e.x + eps * d / norm(d)
             pts = [Point3f(z...)]
             for _ in 1:round(Int, tmax / dt)
-                k1 = f(z); k2 = f(z + dt/2 * k1)
-                k3 = f(z + dt/2 * k2); k4 = f(z + dt * k3)
+                k1 = f(z)
+                k2 = f(z + dt/2 * k1)
+                k3 = f(z + dt/2 * k2)
+                k4 = f(z + dt * k3)
                 z = z + dt/6 * (k1 + 2k2 + 2k3 + k4)
                 norm(z - pts[end]) > ds && push!(pts, Point3f(z...))
                 norm(k1) < 1e-4 && break
@@ -142,6 +148,10 @@ are chosen for a width of 0.49 times the text width of the paper.
 bottom, top), which depends on the viewpoint.
 """
 function ch3d_panel(r, out; azimuth, elevation, protrusions)
+    #
+    # One panel of the figure
+    #
+
     p = CHParams(lambda=r.lambda, mu=r.mu, a=r.a, b=r.b)
     fig = M.Figure(; size=(480, 450), fontsize=19,
                    figure_padding=(2, 2, 2, 2))
@@ -156,7 +166,12 @@ function ch3d_panel(r, out; azimuth, elevation, protrusions)
     hi = vec(maximum(r.points; dims=2))
     M.limits!(ax, lo[1], hi[1], lo[2], hi[2], lo[3], hi[3])
     ticks = [-0.5, 0.0, 0.5]
-    ax.xticks = ticks; ax.yticks = ticks; ax.zticks = ticks
+    ax.xticks = ticks
+    ax.yticks = ticks
+    ax.zticks = ticks
+
+    # The unstable manifolds, the Morse sets, and the equilibria
+
 
     for (k, o) in unstable_orbits(p, r.eqs)
         if k == 1
@@ -191,6 +206,10 @@ their tetrahedra: translucent boundary surface and all edges, colored by
 the Conley index. Orbits in the unstable manifolds are clipped to the box.
 """
 function ch3d_zoom_panel(r, out; lo, hi, azimuth, elevation, protrusions)
+    #
+    # The close-up panel
+    #
+
     p = CHParams(lambda=r.lambda, mu=r.mu, a=r.a, b=r.b)
     fig = M.Figure(; size=(480, 450), fontsize=19, figure_padding=(2, 2, 2, 2))
     ax = M.Axis3(fig[1, 1]; aspect=:data, azimuth=azimuth, elevation=elevation,
@@ -200,24 +219,33 @@ function ch3d_zoom_panel(r, out; lo, hi, azimuth, elevation, protrusions)
                  xgridcolor=(:black, 0.06), ygridcolor=(:black, 0.06),
                  zgridcolor=(:black, 0.06), protrusions=protrusions)
     M.limits!(ax, lo[1], hi[1], lo[2], hi[2], lo[3], hi[3])
-    ax.xticks = [-0.2, 0.0, 0.2]; ax.yticks = [-0.2, 0.0, 0.2]; ax.zticks = [0.5, 0.7, 0.9]
+    ax.xticks = [-0.2, 0.0, 0.2]
+    ax.yticks = [-0.2, 0.0, 0.2]
+    ax.zticks = [0.5, 0.7, 0.9]
     inbox(q) = all(lo .<= q .<= hi)
+
+    # The pieces of the orbits in the unstable manifolds inside the box
+
     for (k, o) in unstable_orbits(p, r.eqs)
-        # split the orbit into the pieces inside the box
+        color = k == 1 ? (:gray20, 0.9) : (:gray45, 0.6)
+        linewidth = k == 1 ? 1.4 : 0.8
         seg = Point3f[]
         for q in o
             if inbox(q)
                 push!(seg, q)
-            elseif length(seg) > 1
-                M.lines!(ax, seg; color=k == 1 ? (:gray20, 0.9) : (:gray45, 0.6),
-                         linewidth=k == 1 ? 1.4 : 0.8); seg = Point3f[]
             else
+                if length(seg) > 1
+                    M.lines!(ax, seg; color=color, linewidth=linewidth)
+                end
                 seg = Point3f[]
             end
         end
-        length(seg) > 1 && M.lines!(ax, seg; color=k == 1 ? (:gray20, 0.9) : (:gray45, 0.6),
-                                    linewidth=k == 1 ? 1.4 : 0.8)
+        if length(seg) > 1
+            M.lines!(ax, seg; color=color, linewidth=linewidth)
+        end
     end
+
+    # The Morse sets in the box, with their tetrahedra
     for (k, cols) in enumerate(r.morsetets)
         isempty(cols) && continue
         ctr = vec(sum(r.points[:, vec(r.tets[:, cols])]; dims=2)) ./ (4 * length(cols))
@@ -227,7 +255,8 @@ function ch3d_zoom_panel(r, out; lo, hi, azimuth, elevation, protrusions)
                 color=(col, 0.25), transparency=true, shading=true, rasterize=4)
         edges = Set{Tuple{Int,Int}}()
         for t in cols, i in 1:4, j in i+1:4
-            a, b = r.tets[i, t], r.tets[j, t]; push!(edges, (min(a, b), max(a, b)))
+            a, b = r.tets[i, t], r.tets[j, t]
+            push!(edges, (min(a, b), max(a, b)))
         end
         segs = Point3f[]
         for (a, b) in edges
@@ -235,6 +264,9 @@ function ch3d_zoom_panel(r, out; lo, hi, azimuth, elevation, protrusions)
         end
         M.linesegments!(ax, segs; color=col, linewidth=0.8)
     end
+
+    # The equilibria in the box
+
     sel = [e for e in r.eqs if inbox(e.x)]
     M.scatter!(ax, [Point3f(e.x...) for e in sel]; color=[INDEXCOLORS[e.index + 1] for e in sel],
                markersize=12, strokewidth=0.8, strokecolor=:black)
@@ -264,6 +296,12 @@ function ch3d_load(file)
             conley=[d["conley"][k, :] for k in 1:nms])
 end
 
+"""
+    ch3d_figures()
+
+Create both panels of the figure from the saved pole run, as PDF and PNG
+files.
+"""
 function ch3d_figures()
     results = joinpath(@__DIR__, "results")
     file = joinpath(results, "run_pole_3e-4_2e-5.jld2")

@@ -8,9 +8,9 @@
 #
 # where the optional tasks are (default: all of them, in this order)
 #
-#   equilibria  The 15 equilibria for λ = 36, μ = 0.1, b = 0.9
-#               (Table table:ch3deq), their pairwise distances (the
-#               "distance of about 0.3"), and the attracting box.
+#   equilibria  The 15 equilibria for λ = 36, μ = 0.1, b = 0.9, their
+#               pairwise distances (the "distance of about 0.3"), and the
+#               attracting box.
 #               Output: results/equilibria.txt
 #   scan        Number and Morse indices of the equilibria for
 #               λ = 20, 20.5, ..., 46 (primary bifurcations, the change
@@ -25,12 +25,11 @@
 #               Output: results/run_uniform_2e-4.{txt,jld2}
 #   pole        Mesh refined near the poles, maxvol 3e-4 and polevol
 #               2e-5 (158,699 tetrahedra, 15 Morse sets, each with exactly
-#               one equilibrium and the correct Conley index; Figure
-#               fig:ch3d).
+#               one equilibrium and the correct Conley index; Figure 1).
 #               Output: results/run_pole_3e-4_2e-5.{txt,jld2}
 #
-# Memory: the pole run peaks at about 3.4 GB, the others need less. Use
-# at most 4 threads. Running all tasks takes about 2-3 minutes.
+# Memory: The pole run peaks at about 3.4 GB, the others need less. Use
+# at most 4 threads. Running all tasks takes about one minute.
 #
 
 include(joinpath(@__DIR__, "ch3d_morse.jl"))
@@ -38,6 +37,13 @@ include(joinpath(@__DIR__, "ch3d_morse.jl"))
 const RESULTS = joinpath(@__DIR__, "results")
 const PAPER_PARAMS = CHParams(lambda=36.0, mu=0.1, a=1.0, b=0.9)
 
+"""
+    task_equilibria()
+
+Compute the equilibria for the parameters of the paper, their pairwise
+distances, and the attracting box, and write them to
+`results/equilibria.txt`.
+"""
 function task_equilibria()
     p = PAPER_PARAMS
     io = IOBuffer()
@@ -63,6 +69,12 @@ function task_equilibria()
     write(joinpath(RESULTS, "equilibria.txt"), s)
 end
 
+"""
+    task_scan(; lambdas=20.0:0.5:46.0)
+
+Compute the number and the Morse indices of the equilibria for the values
+`lambdas` of λ, and write them to `results/scan.txt`.
+"""
 function task_scan(; lambdas=20.0:0.5:46.0)
     p0 = PAPER_PARAMS
     io = IOBuffer()
@@ -94,6 +106,13 @@ function task_scan(; lambdas=20.0:0.5:46.0)
     write(joinpath(RESULTS, "scan.txt"), s)
 end
 
+"""
+    task_run(name; maxvol, polevol=0.0)
+
+Compute the Morse decomposition on a mesh with the maximal volume `maxvol`
+(and `polevol` near the poles, if positive), and write the report
+`results/<name>.txt` and the run `results/<name>.jld2`.
+"""
 function task_run(name; maxvol, polevol=0.0)
     rep = ch3d_morse_decomposition(PAPER_PARAMS; maxvol=maxvol,
                                    polevol=polevol,

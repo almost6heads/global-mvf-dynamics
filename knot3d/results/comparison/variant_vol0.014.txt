@@ -1,0 +1,26 @@
+Morse decomposition, (p,q) = (2,1), C = 10.0, eps=0.3 shells=1.5:0.08 vol=0.014 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 name=variant_vol0.014 subdir=comparison
+tube eps=0.30 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.3607
+block eq 1 (x=0.806, index 1) a=0.020 b=0.100: 1344 triangles, mixed 0, min |cos| 0.496, maxvol 3.0e-07 (region 21)
+block eq 2 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.316, maxvol 3.0e-07 (region 22)
+block eq 3 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.318, maxvol 3.0e-07 (region 23)
+shell c=1.50 h=0.080: 38064 triangles, max cos(f,n) = -0.8821
+mesh: 461513 tets (tube 28931, rest 432582), 2002579 cells, 15.0 s
+  exterior tets with barycenter |F| in [0.30, 1.50): 263860
+  exterior tets with barycenter |F| in [1.50, Inf): 167924
+complex: 2002579 cells, 461513 tetrahedra
+strongly accumulating mvf (npts = 6): 420178 multivectors (accumulating: 423846), 420178 dual multivectors; exit cells 0, entrance cells 6974; 82670 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 30.3 s, strong mvf 3.6 s)
+mvf: 420178 multivectors, max tets per mv 113 (168.0 s)
+Morse sets: 4 (1.9 s), Conley indices (0.7 s)
+  M1   tets=25296   CI=[1, 1, 0, 0]   eqs=Int64[]      (index Int64[]) knot pts 400/400
+  M2   tets=40      CI=[0, 1, 0, 0]   eqs=[1]          (index [1]) knot pts 0/400
+  M3   tets=79      CI=[0, 0, 1, 0]   eqs=[2]          (index [2]) knot pts 0/400
+  M4   tets=56      CI=[0, 0, 1, 0]   eqs=[3]          (index [2]) knot pts 0/400
+  knot points outside all Morse sets: 0/400
+  eq 1 (index 1): Morse set 2, its mv has 40 tets
+  eq 2 (index 2): Morse set 3, its mv has 79 tets
+  eq 3 (index 2): Morse set 4, its mv has 56 tets
+multivectors with tets in several regions: 0
+  M1: regions [1], tet barycenter |F| range 0.002-0.296
+  M2: regions [21], tet barycenter |F| range 0.416-0.416
+  M3: regions [22], tet barycenter |F| range 1.033-1.033
+  M4: regions [23], tet barycenter |F| range 1.033-1.033

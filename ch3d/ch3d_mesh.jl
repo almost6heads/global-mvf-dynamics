@@ -32,6 +32,12 @@ deterministic, so the same input always gives the same mesh.
 """
 function box_tetmesh(R; maxvol::Float64=1e-3, quality::Float64=1.3,
                      mindihedral::Float64=12.0, sizefun=nothing)
+    #
+    # A TetGen mesh of the box
+    #
+
+    # The box as a piecewise linear complex
+
     input = TetGen.RawTetGenIO{Cdouble}()
     input.pointlist = Matrix{Cdouble}([-R[1] -R[2] -R[3];
                                         R[1] -R[2] -R[3];
@@ -47,6 +53,9 @@ function box_tetmesh(R; maxvol::Float64=1e-3, quality::Float64=1.3,
                               2 3 7 6;
                               3 4 8 7;
                               4 1 5 8]')
+
+    # The local refinement criterion, and the mesh
+
     if sizefun === nothing
         tetunsuitable!((pa, pb, pc, pd) -> false)
     else

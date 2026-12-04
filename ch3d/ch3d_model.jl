@@ -1,9 +1,9 @@
 #
 # ch3d_model.jl
 #
-# The three-mode Galerkin approximation of the Cahn-Hilliard equation
-# used in Section 2.1 of the paper (equation (eq:ch3d)): parameters,
-# vector field, Jacobian, energy, equilibria, and the attracting box.
+# The three-mode Galerkin approximation (2) of the Cahn-Hilliard equation
+# used in Section 2.1 of the paper: parameters, vector field, Jacobian,
+# energy, equilibria, and the attracting box.
 #
 # The Cahn-Hilliard equation
 #
@@ -27,8 +27,7 @@
 #                + 9/16 α3^3 + 9/4 α1^2 α3 + 9/4 α2^2 α3 ) ]
 #
 # The formula was checked against numerical quadrature of the
-# projections to about 1e-11, also for μ ≠ 0 (see
-# julia/experiments/ch3d/ch3d_equilibria.jl, function main).
+# projections to about 1e-11, also for μ ≠ 0.
 #
 # The paper uses a = 1, b = 0.9, μ = 0.1, λ = 36.
 #
@@ -143,6 +142,10 @@ parameters (checked against coarser and finer grids).
 """
 function ch3d_equilibria(p::CHParams; R=(2.0, 2.0, 2.2), ngrid::Int=35,
                          tol::Float64=1e-12)
+    #
+    # Find the equilibria by Newton's method
+    #
+
     sols = Vector{Vector{Float64}}()
     g = range(-1.0, 1.0; length=ngrid)
     for s1 in g, s2 in g, s3 in g
@@ -169,6 +172,9 @@ function ch3d_equilibria(p::CHParams; R=(2.0, 2.0, 2.2), ngrid::Int=35,
             end
         end
     end
+
+    # Compute the Morse indices, and sort by energy
+
     res = map(sols) do x
         ev = eigvals(ch3d_jacobian(x, p))
         (x=x, index=count(e -> real(e) > 0, ev), eigs=ev)

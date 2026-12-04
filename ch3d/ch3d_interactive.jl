@@ -1,7 +1,7 @@
 #
 # ch3d_interactive.jl
 #
-# Interactive view of the panels of Figure fig:ch3d (Section 2.1) in a
+# Interactive view of the panels of Figure 1 (Section 2.1) in a
 # GLMakie window. Run from the top folder of the repository with
 #
 #     julia --project=. ch3d/ch3d_interactive.jl [a|b]
@@ -11,8 +11,8 @@
 # functions as the paper figure (ch3d_figures.jl) from the saved pole run
 # (results/run_pole_3e-4_2e-5.jld2, written by ch3d_simulations.jl).
 #
-# In the window: drag with the left mouse button to rotate, scroll to zoom,
-# drag with the right mouse button to move. The toggles on the right show or
+# In the window: Drag with the left mouse button to rotate, scroll to zoom,
+# and drag with the right mouse button to move. The toggles on the right show or
 # hide the layers. The button "save view" writes the current view to
 # results/ch3d_view_<n>.png and prints its azimuth and elevation, which can
 # be used in ch3d_figures.jl. The script ends when the window is closed.
@@ -21,7 +21,17 @@
 using GLMakie
 include(joinpath(@__DIR__, "ch3d_figures.jl"))
 
+"""
+    fig = ch3d_interactive(panel::String; visible::Bool=true)
+
+Open the panel `panel` ("a" or "b") in a GLMakie window, with toggles for
+the layers and a button which saves the current view.
+"""
 function ch3d_interactive(panel::String; visible::Bool=true)
+    #
+    # The interactive view of a panel
+    #
+
     GLMakie.activate!(; title="Cahn-Hilliard example, panel ($panel)", visible=visible)
     r = ch3d_load(joinpath(@__DIR__, "results", "run_pole_3e-4_2e-5.jld2"))
     fig = if panel == "a"

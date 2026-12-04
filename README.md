@@ -122,9 +122,9 @@ paper they produce are listed in the README of each example.
 | Section 2.2, the limit cycle of system (3) and the rotated vector fields | `vdp2d` | `vdp2d_simulations.jl` | `results/orbit.txt` |
 | Section 2.2, Morse decompositions and the hypotheses of Theorem 5.10 | `vdp2d` | `vdp2d_simulations.jl` | `results/*_strong.txt`, `results/final_strong_nt.txt` |
 | Figures 2 and 3 | `vdp2d` | `vdp2d_figures.jl` | `results/vdp_{a1,a2,b1,b2}.{pdf,png}` |
-| Section 2.3, the trefoil and the variant: Equilibria, Morse decompositions, the hypotheses of Theorem 5.10, the connection matrix | `knot3d` | `knot3d_simulations.jl` | `results/`, `results/paper/`, `results/torus21_b-0.6_R0.8_L1.0/` |
+| Section 2.3, the trefoil and the variant: Equilibria, Morse decompositions, the hypotheses of Theorem 5.10, the connection matrix | `knot3d` | `knot3d_simulations.jl` | `results/trefoil*.txt`, `results/variant*.txt` |
 | Section 2.3, comparisons with other meshes, samplings, and the accumulating multivector field | `knot3d` | `knot3d_simulations.jl comparison` | `results/comparison/` |
-| Figures 4 and 5 | `knot3d` | `knot3d_figures.jl` | `results/paper/{knot,knotvar}_{a,b}.{pdf,png}` |
+| Figures 4 and 5 | `knot3d` | `knot3d_figures.jl` | `results/{knot,knotvar}_{a,b}.{pdf,png}` |
 
 The README of each example lists every statement of its section, together with the task and the line of the report
 from which it is taken.
@@ -151,7 +151,7 @@ parameters of the run. They do not depend on the versions of Julia, ConleyDynami
 |---|---|---|
 | `ch3d` | `results/run_*.jld2` (3 runs) | 0.2 to 2.1 MB |
 | `vdp2d` | `results/{control,nodams,final}_strong.jld2` | 0.2 to 4.7 MB |
-| `knot3d` | `results/stage1_..._np6_strong{,_merged}.jld2`, and the same for the variant in `results/torus21_b-0.6_R0.8_L1.0/` | 7.8 to 18.7 MB |
+| `knot3d` | `results/{trefoil,trefoil_merged,variant,variant_merged}.jld2` | 7.8 to 18.7 MB |
 
 The knot files do not contain the multivector fields, which have millions of cells. Instead, the analysis scripts
 recompute them from the stored mesh with ConleyDynamics and check that they agree with the stored multivectors, Morse

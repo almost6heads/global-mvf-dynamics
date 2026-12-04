@@ -1,7 +1,7 @@
->>> KNOT_C=5 knot3d/analysis/periodic_check.jl knot3d/results/stage1_C5.0_eps0.5_nu150_nv16_v0.02_q2.0_sh0.85-1.5_np6_strong.jld2 arclength=1 out=knot3d/results/comparison/stage1_C5.0_eps0.5_nu150_nv16_v0.02_q2.0_sh0.85-1.5_np6_strong_periodic_arcl.txt
+>>> KNOT_C=5 knot3d/analysis/periodic_check.jl knot3d/results/trefoil.jld2 arclength=1 out=knot3d/results/comparison/trefoil_unmerged_periodic.txt
 loaded
 M_K = M1: 594066 cells, 119927 tets, CI(GF2) [1, 1, 0, 0]
-(L): homology over Q [1, 1, 0, 0], |mo M_K| = 0 (38 s)
+(L): homology over Q [1, 1, 0, 0], |mo M_K| = 0 (39 s)
 C: 112697 multivectors, largest [18, 17, 15, 15, 14] tets (2 s)
 orientation: flow along increasing parameter at 0 of 4000 polygon points
 parameter: max distance of a barycenter to K 0.223 (6 s)
@@ -10,41 +10,26 @@ G_C: 638583 edges, 10789 (1.7%) point backward along K
   p =  4: sizes [21694, 34140, 34679, 22184]; (C2) true, (C3) true, (C4) false (failing start multivectors per C_i: [0, 34140, 0, 0])
   p =  6: sizes [19128, 19062, 17644, 18671, 18670, 19522]; (C2) true, (C3) true, (C4) false (failing start multivectors per C_i: [0, 0, 17644, 0, 0, 0])
   p =  8: sizes [18776, 2918, 26178, 7962, 8363, 26316, 2999, 19185]; (C2) true, (C3) true, (C4) false (failing start multivectors per C_i: [0, 0, 0, 7962, 0, 0, 0, 0])
-cyclic checks: 113 s
+cyclic checks: 141 s
 (D): min over C of v.f/|f| = -0.0116, failing multivectors 1 (3 s)
-total 300 s
-(D) best direction: min over C 0.5294, failing 0; largest diameter of B_V 0.387 (95 s)
+total 326 s
+(D) best direction: min over C 0.5294, failing 0; largest diameter of B_V 0.387 (97 s)
 (D) Lyapunov argument: |F| at the equilibria [0.603, 0.603, 0.603, 1.0, 1.833, 1.833, 1.833]; M_K tets have barycenter |F| <= 0.521; orbit length 18.79
->>> done in 398.9 s
+>>> done in 429.8 s
 
->>> KNOT_C=5 knot3d/runs/stage1.jl shells=0.85:0.05,1.5:0.08 strong=1 npts=10 subdir=comparison
-stage 1, (p,q) = (2,3), C = 5.0, shells=0.85:0.05,1.5:0.08 strong=1 npts=10 subdir=comparison
+>>> KNOT_C=5 knot3d/runs/morse_decomposition.jl shells=0.85:0.05,1.5:0.08 strong=1 npts=10 name=trefoil_np10 subdir=comparison
+Morse decomposition, (p,q) = (2,3), C = 5.0, shells=0.85:0.05,1.5:0.08 strong=1 npts=10 name=trefoil_np10 subdir=comparison
 tube eps=0.50 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.0809
 shell c=0.85 h=0.050: 71104 triangles, max cos(f,n) = -0.0106
 shell c=1.50 h=0.080: 38316 triangles, max cos(f,n) = -0.0509
-mesh: 1061495 tets (tube 121418, rest 940077), 4598741 cells, 39.4 s
-  exterior tets with barycenter |F| in [0.50, 0.85): 358922
-  exterior tets with barycenter |F| in [0.85, 1.50): 388408
-  exterior tets with barycenter |F| in [1.50, Inf): 168278
-multivectors with tets in several regions: 0
-  M1: regions [1], tet barycenter |F| range 0.004-0.521
-  M2: regions [3], tet barycenter |F| range 0.453-0.849
-  M3: regions [2], tet barycenter |F| range 0.933-1.046
-  M4: regions [4], tet barycenter |F| range 1.571-1.858
-  M5: regions [4], tet barycenter |F| range 1.621-1.996
-  M6: regions [4], tet barycenter |F| range 1.601-1.981
-stage 1, (p,q) = (2,3), C = 5.0, shells=0.85:0.05,1.5:0.08 strong=1 npts=10 subdir=comparison
-tube eps=0.50 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.0809
-shell c=0.85 h=0.050: 71104 triangles, max cos(f,n) = -0.0106
-shell c=1.50 h=0.080: 38316 triangles, max cos(f,n) = -0.0509
-mesh: 1061495 tets (tube 121418, rest 940077), 4598741 cells, 39.4 s
+mesh: 1061495 tets (tube 121418, rest 940077), 4598741 cells, 38.4 s
   exterior tets with barycenter |F| in [0.50, 0.85): 358922
   exterior tets with barycenter |F| in [0.85, 1.50): 388408
   exterior tets with barycenter |F| in [1.50, Inf): 168278
 complex: 4598741 cells, 1061495 tetrahedra
-strongly accumulating mvf (npts = 10): 956739 multivectors (accumulating: 962271), 956739 dual multivectors; exit cells 0, entrance cells 5642; 209512 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 76.9 s, strong mvf 9.2 s)
-mvf: 956739 multivectors, max tets per mv 154 (422.1 s)
-Morse sets: 6 (4.2 s), Conley indices (7.0 s)
+strongly accumulating mvf (npts = 10): 956739 multivectors (accumulating: 962271), 956739 dual multivectors; exit cells 0, entrance cells 5642; 209512 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 78.2 s, strong mvf 9.1 s)
+mvf: 956739 multivectors, max tets per mv 154 (426.2 s)
+Morse sets: 6 (4.1 s), Conley indices (7.4 s)
   M1   tets=119972  CI=[1, 1, 0, 0]   eqs=Int64[]      (index Int64[]) knot pts 400/400
   M2   tets=233417  CI=[0, 3, 0, 0]   eqs=[1, 2, 3]    (index [1, 1, 1]) knot pts 0/400
   M3   tets=73      CI=[0, 0, 1, 0]   eqs=[4]          (index [2]) knot pts 0/400
@@ -66,9 +51,9 @@ multivectors with tets in several regions: 0
   M4: regions [4], tet barycenter |F| range 1.571-1.858
   M5: regions [4], tet barycenter |F| range 1.621-1.996
   M6: regions [4], tet barycenter |F| range 1.601-1.981
->>> done in 497.3 s
+>>> done in 498.5 s
 
->>> KNOT_C=5 knot3d/analysis/periodic_check.jl knot3d/results/comparison/stage1_C5.0_eps0.5_nu150_nv16_v0.02_q2.0_sh0.85-1.5_np10_strong.jld2 arclength=1
+>>> KNOT_C=5 knot3d/analysis/periodic_check.jl knot3d/results/comparison/trefoil_np10.jld2 arclength=1
 loaded
 M_K = M1: 594288 cells, 119972 tets, CI(GF2) [1, 1, 0, 0]
 (L): homology over Q [1, 1, 0, 0], |mo M_K| = 0 (37 s)
@@ -80,40 +65,25 @@ G_C: 636512 edges, 10690 (1.7%) point backward along K
   p =  4: sizes [21631, 34034, 34566, 22093]; (C2) true, (C3) true, (C4) false (failing start multivectors per C_i: [0, 34034, 0, 0])
   p =  6: sizes [19075, 19007, 17583, 18612, 18601, 19446]; (C2) true, (C3) true, (C4) false (failing start multivectors per C_i: [0, 0, 17583, 0, 0, 0])
   p =  8: sizes [18723, 2908, 26110, 7924, 8333, 26233, 2981, 19112]; (C2) true, (C3) true, (C4) false (failing start multivectors per C_i: [0, 0, 0, 7924, 0, 0, 0, 0])
-cyclic checks: 106 s
+cyclic checks: 133 s
 (D): min over C of v.f/|f| = -0.0116, failing multivectors 1 (3 s)
-total 296 s
-(D) best direction: min over C 0.5294, failing 0; largest diameter of B_V 0.387 (104 s)
+total 315 s
+(D) best direction: min over C 0.5294, failing 0; largest diameter of B_V 0.387 (94 s)
 (D) Lyapunov argument: |F| at the equilibria [0.603, 0.603, 0.603, 1.0, 1.833, 1.833, 1.833]; M_K tets have barycenter |F| <= 0.521; orbit length 18.79
->>> done in 404.1 s
+>>> done in 416.6 s
 
->>> KNOT_C=5 knot3d/runs/stage1.jl shells=0.85:0.05,1.5:0.08 subdir=comparison
-stage 1, (p,q) = (2,3), C = 5.0, shells=0.85:0.05,1.5:0.08 subdir=comparison
+>>> KNOT_C=5 knot3d/runs/morse_decomposition.jl shells=0.85:0.05,1.5:0.08 name=trefoil_acc subdir=comparison
+Morse decomposition, (p,q) = (2,3), C = 5.0, shells=0.85:0.05,1.5:0.08 name=trefoil_acc subdir=comparison
 tube eps=0.50 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.0809
 shell c=0.85 h=0.050: 71104 triangles, max cos(f,n) = -0.0106
 shell c=1.50 h=0.080: 38316 triangles, max cos(f,n) = -0.0509
-mesh: 1061495 tets (tube 121418, rest 940077), 4598741 cells, 38.8 s
-  exterior tets with barycenter |F| in [0.50, 0.85): 358922
-  exterior tets with barycenter |F| in [0.85, 1.50): 388408
-  exterior tets with barycenter |F| in [1.50, Inf): 168278
-multivectors with tets in several regions: 0
-  M1: regions [1], tet barycenter |F| range 0.004-0.521
-  M2: regions [3], tet barycenter |F| range 0.453-0.849
-  M3: regions [2], tet barycenter |F| range 0.943-1.000
-  M4: regions [4], tet barycenter |F| range 1.571-1.851
-  M5: regions [4], tet barycenter |F| range 1.676-1.864
-  M6: regions [4], tet barycenter |F| range 1.635-1.901
-stage 1, (p,q) = (2,3), C = 5.0, shells=0.85:0.05,1.5:0.08 subdir=comparison
-tube eps=0.50 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.0809
-shell c=0.85 h=0.050: 71104 triangles, max cos(f,n) = -0.0106
-shell c=1.50 h=0.080: 38316 triangles, max cos(f,n) = -0.0509
-mesh: 1061495 tets (tube 121418, rest 940077), 4598741 cells, 38.8 s
+mesh: 1061495 tets (tube 121418, rest 940077), 4598741 cells, 37.0 s
   exterior tets with barycenter |F| in [0.50, 0.85): 358922
   exterior tets with barycenter |F| in [0.85, 1.50): 388408
   exterior tets with barycenter |F| in [1.50, Inf): 168278
 complex: 4598741 cells, 1061495 tetrahedra
-mvf: 982337 multivectors, max tets per mv 69 (73.8 s)
-Morse sets: 6 (3.9 s), Conley indices (7.3 s)
+mvf: 982337 multivectors, max tets per mv 69 (72.7 s)
+Morse sets: 6 (3.7 s), Conley indices (7.3 s)
   M1   tets=119546  CI=[1, 1, 0, 0]   eqs=Int64[]      (index Int64[]) knot pts 400/400
   M2   tets=227179  CI=[0, 3, 0, 0]   eqs=[1, 2, 3]    (index [1, 1, 1]) knot pts 0/400
   M3   tets=36      CI=[0, 0, 1, 0]   eqs=[4]          (index [2]) knot pts 0/400
@@ -135,50 +105,38 @@ multivectors with tets in several regions: 0
   M4: regions [4], tet barycenter |F| range 1.571-1.851
   M5: regions [4], tet barycenter |F| range 1.676-1.864
   M6: regions [4], tet barycenter |F| range 1.635-1.901
->>> done in 147.9 s
+>>> done in 142.4 s
 
->>> KNOT_C=5 knot3d/analysis/periodic_check.jl knot3d/results/comparison/stage1_C5.0_eps0.5_nu150_nv16_v0.02_q2.0_sh0.85-1.5.jld2 arclength=1
+>>> KNOT_C=5 knot3d/analysis/periodic_check.jl knot3d/results/comparison/trefoil_acc.jld2 arclength=1
 loaded
 M_K = M1: 592364 cells, 119546 tets, CI(GF2) [1, 1, 0, 0]
 (L): homology over Q [1, 1, 0, 0], |mo M_K| = 0 (36 s)
 C: 113535 multivectors, largest [18, 17, 15, 14, 12] tets (2 s)
 orientation: flow along increasing parameter at 0 of 4000 polygon points
-parameter: max distance of a barycenter to K 0.223 (5 s)
+parameter: max distance of a barycenter to K 0.223 (6 s)
 G_C: 643032 edges, 11050 (1.7%) point backward along K
   p =  3: sizes [38463, 36569, 38503]; (C2) true, (C3) true, (C4) false (failing start multivectors per C_i: [1, 17818, 2])
   p =  4: sizes [21840, 34441, 34891, 22363]; (C2) true, (C3) true, (C4) false (failing start multivectors per C_i: [0, 34441, 0, 0])
   p =  6: sizes [19244, 19219, 17818, 18751, 18839, 19664]; (C2) true, (C3) true, (C4) false (failing start multivectors per C_i: [0, 0, 17818, 0, 0, 0])
   p =  8: sizes [18880, 2960, 26359, 8082, 8390, 26501, 3041, 19322]; (C2) true, (C3) true, (C4) false (failing start multivectors per C_i: [0, 0, 0, 8082, 0, 0, 0, 0])
-cyclic checks: 109 s
+cyclic checks: 149 s
 (D): min over C of v.f/|f| = -0.0116, failing multivectors 1 (3 s)
-total 282 s
-(D) best direction: min over C 0.5294, failing 0; largest diameter of B_V 0.387 (97 s)
+total 317 s
+(D) best direction: min over C 0.5294, failing 0; largest diameter of B_V 0.387 (96 s)
 (D) Lyapunov argument: |F| at the equilibria [0.603, 0.603, 0.603, 1.0, 1.833, 1.833, 1.833]; M_K tets have barycenter |F| <= 0.521; orbit length 18.79
->>> done in 383.5 s
+>>> done in 419.9 s
 
->>> KNOT_C=5 knot3d/runs/stage1.jl shells=1.5:0.08 strong=1 npts=6 subdir=comparison
-stage 1, (p,q) = (2,3), C = 5.0, shells=1.5:0.08 strong=1 npts=6 subdir=comparison
+>>> KNOT_C=5 knot3d/runs/morse_decomposition.jl shells=1.5:0.08 strong=1 npts=6 name=trefoil_noshell subdir=comparison
+Morse decomposition, (p,q) = (2,3), C = 5.0, shells=1.5:0.08 strong=1 npts=6 name=trefoil_noshell subdir=comparison
 tube eps=0.50 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.0809
 shell c=1.50 h=0.080: 38316 triangles, max cos(f,n) = -0.0509
-mesh: 574219 tets (tube 110985, rest 463234), 2489795 cells, 20.7 s
-  exterior tets with barycenter |F| in [0.50, 1.50): 269908
-  exterior tets with barycenter |F| in [1.50, Inf): 166444
-multivectors with tets in several regions: 0
-  M1: regions [1], tet barycenter |F| range 0.004-0.529
-  M2: regions [2], tet barycenter |F| range 0.455-1.457
-  M3: regions [3], tet barycenter |F| range 1.674-2.003
-  M4: regions [3], tet barycenter |F| range 1.668-1.882
-  M5: regions [3], tet barycenter |F| range 1.620-1.912
-stage 1, (p,q) = (2,3), C = 5.0, shells=1.5:0.08 strong=1 npts=6 subdir=comparison
-tube eps=0.50 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.0809
-shell c=1.50 h=0.080: 38316 triangles, max cos(f,n) = -0.0509
-mesh: 574219 tets (tube 110985, rest 463234), 2489795 cells, 20.7 s
+mesh: 574219 tets (tube 110985, rest 463234), 2489795 cells, 19.6 s
   exterior tets with barycenter |F| in [0.50, 1.50): 269908
   exterior tets with barycenter |F| in [1.50, Inf): 166444
 complex: 2489795 cells, 574219 tetrahedra
-strongly accumulating mvf (npts = 6): 515983 multivectors (accumulating: 520757), 515983 dual multivectors; exit cells 0, entrance cells 5468; 116472 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 38.2 s, strong mvf 4.9 s)
-mvf: 515983 multivectors, max tets per mv 1414 (217.2 s)
-Morse sets: 5 (2.3 s), Conley indices (5.8 s)
+strongly accumulating mvf (npts = 6): 515983 multivectors (accumulating: 520757), 515983 dual multivectors; exit cells 0, entrance cells 5468; 116472 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 38.0 s, strong mvf 4.9 s)
+mvf: 515983 multivectors, max tets per mv 1414 (218.7 s)
+Morse sets: 5 (2.2 s), Conley indices (6.1 s)
   M1   tets=109884  CI=[1, 1, 0, 0]   eqs=Int64[]      (index Int64[]) knot pts 400/400
   M2   tets=183227  CI=[0, 2, 0, 0]   eqs=[1, 2, 3, 4] (index [1, 1, 1, 2]) knot pts 0/400
   M3   tets=69      CI=[0, 0, 1, 0]   eqs=[7]          (index [2]) knot pts 0/400
@@ -198,36 +156,22 @@ multivectors with tets in several regions: 0
   M3: regions [3], tet barycenter |F| range 1.674-2.003
   M4: regions [3], tet barycenter |F| range 1.668-1.882
   M5: regions [3], tet barycenter |F| range 1.620-1.912
->>> done in 264.2 s
+>>> done in 263.5 s
 
->>> KNOT_BETA=-0.6 KNOT_C=10 KNOT_L=1 KNOT_PQ=2,1 KNOT_R=0.8 knot3d/runs/stage1.jl eps=0.3 shells=1.5:0.08 vol=0.03 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 subdir=comparison
-stage 1, (p,q) = (2,1), C = 10.0, eps=0.3 shells=1.5:0.08 vol=0.03 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 subdir=comparison
+>>> KNOT_BETA=-0.6 KNOT_C=10 KNOT_L=1 KNOT_PQ=2,1 KNOT_R=0.8 knot3d/runs/morse_decomposition.jl eps=0.3 shells=1.5:0.08 vol=0.03 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 name=variant_vol0.03 subdir=comparison
+Morse decomposition, (p,q) = (2,1), C = 10.0, eps=0.3 shells=1.5:0.08 vol=0.03 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 name=variant_vol0.03 subdir=comparison
 tube eps=0.30 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.3607
 block eq 1 (x=0.806, index 1) a=0.020 b=0.100: 1344 triangles, mixed 0, min |cos| 0.496, maxvol 3.0e-07 (region 21)
 block eq 2 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.316, maxvol 3.0e-07 (region 22)
 block eq 3 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.318, maxvol 3.0e-07 (region 23)
 shell c=1.50 h=0.080: 38064 triangles, max cos(f,n) = -0.8821
-mesh: 454957 tets (tube 28822, rest 426135), 1973021 cells, 15.9 s
-  exterior tets with barycenter |F| in [0.30, 1.50): 263639
-  exterior tets with barycenter |F| in [1.50, Inf): 161613
-multivectors with tets in several regions: 0
-  M1: regions [1], tet barycenter |F| range 0.001-0.296
-  M2: regions [21], tet barycenter |F| range 0.416-0.416
-  M3: regions [22], tet barycenter |F| range 1.033-1.034
-  M4: regions [23], tet barycenter |F| range 1.033-1.033
-stage 1, (p,q) = (2,1), C = 10.0, eps=0.3 shells=1.5:0.08 vol=0.03 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 subdir=comparison
-tube eps=0.30 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.3607
-block eq 1 (x=0.806, index 1) a=0.020 b=0.100: 1344 triangles, mixed 0, min |cos| 0.496, maxvol 3.0e-07 (region 21)
-block eq 2 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.316, maxvol 3.0e-07 (region 22)
-block eq 3 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.318, maxvol 3.0e-07 (region 23)
-shell c=1.50 h=0.080: 38064 triangles, max cos(f,n) = -0.8821
-mesh: 454957 tets (tube 28822, rest 426135), 1973021 cells, 15.9 s
+mesh: 454957 tets (tube 28822, rest 426135), 1973021 cells, 14.4 s
   exterior tets with barycenter |F| in [0.30, 1.50): 263639
   exterior tets with barycenter |F| in [1.50, Inf): 161613
 complex: 1973021 cells, 454957 tetrahedra
-strongly accumulating mvf (npts = 6): 414747 multivectors (accumulating: 418337), 414747 dual multivectors; exit cells 0, entrance cells 4256; 80420 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 29.8 s, strong mvf 3.7 s)
-mvf: 414747 multivectors, max tets per mv 84 (168.1 s)
-Morse sets: 4 (1.8 s), Conley indices (0.7 s)
+strongly accumulating mvf (npts = 6): 414747 multivectors (accumulating: 418337), 414747 dual multivectors; exit cells 0, entrance cells 4256; 80420 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 29.9 s, strong mvf 3.7 s)
+mvf: 414747 multivectors, max tets per mv 84 (166.0 s)
+Morse sets: 4 (1.9 s), Conley indices (0.3 s)
   M1   tets=25075   CI=[1, 1, 0, 0]   eqs=Int64[]      (index Int64[]) knot pts 400/400
   M2   tets=45      CI=[0, 1, 0, 0]   eqs=[1]          (index [1]) knot pts 0/400
   M3   tets=47      CI=[0, 0, 1, 0]   eqs=[2]          (index [2]) knot pts 0/400
@@ -241,35 +185,21 @@ multivectors with tets in several regions: 0
   M2: regions [21], tet barycenter |F| range 0.416-0.416
   M3: regions [22], tet barycenter |F| range 1.033-1.034
   M4: regions [23], tet barycenter |F| range 1.033-1.033
->>> done in 207.5 s
+>>> done in 203.4 s
 
->>> KNOT_BETA=-0.6 KNOT_C=10 KNOT_L=1 KNOT_PQ=2,1 KNOT_R=0.8 knot3d/runs/stage1.jl eps=0.3 shells=1.5:0.08 vol=0.014 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 subdir=comparison
-stage 1, (p,q) = (2,1), C = 10.0, eps=0.3 shells=1.5:0.08 vol=0.014 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 subdir=comparison
+>>> KNOT_BETA=-0.6 KNOT_C=10 KNOT_L=1 KNOT_PQ=2,1 KNOT_R=0.8 knot3d/runs/morse_decomposition.jl eps=0.3 shells=1.5:0.08 vol=0.014 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 name=variant_vol0.014 subdir=comparison
+Morse decomposition, (p,q) = (2,1), C = 10.0, eps=0.3 shells=1.5:0.08 vol=0.014 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 name=variant_vol0.014 subdir=comparison
 tube eps=0.30 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.3607
 block eq 1 (x=0.806, index 1) a=0.020 b=0.100: 1344 triangles, mixed 0, min |cos| 0.496, maxvol 3.0e-07 (region 21)
 block eq 2 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.316, maxvol 3.0e-07 (region 22)
 block eq 3 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.318, maxvol 3.0e-07 (region 23)
 shell c=1.50 h=0.080: 38064 triangles, max cos(f,n) = -0.8821
-mesh: 461513 tets (tube 28931, rest 432582), 2002579 cells, 16.4 s
-  exterior tets with barycenter |F| in [0.30, 1.50): 263860
-  exterior tets with barycenter |F| in [1.50, Inf): 167924
-multivectors with tets in several regions: 0
-  M1: regions [1], tet barycenter |F| range 0.002-0.296
-  M2: regions [21], tet barycenter |F| range 0.416-0.416
-  M3: regions [22], tet barycenter |F| range 1.033-1.033
-  M4: regions [23], tet barycenter |F| range 1.033-1.033
-stage 1, (p,q) = (2,1), C = 10.0, eps=0.3 shells=1.5:0.08 vol=0.014 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 subdir=comparison
-tube eps=0.30 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.3607
-block eq 1 (x=0.806, index 1) a=0.020 b=0.100: 1344 triangles, mixed 0, min |cos| 0.496, maxvol 3.0e-07 (region 21)
-block eq 2 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.316, maxvol 3.0e-07 (region 22)
-block eq 3 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.318, maxvol 3.0e-07 (region 23)
-shell c=1.50 h=0.080: 38064 triangles, max cos(f,n) = -0.8821
-mesh: 461513 tets (tube 28931, rest 432582), 2002579 cells, 16.4 s
+mesh: 461513 tets (tube 28931, rest 432582), 2002579 cells, 15.0 s
   exterior tets with barycenter |F| in [0.30, 1.50): 263860
   exterior tets with barycenter |F| in [1.50, Inf): 167924
 complex: 2002579 cells, 461513 tetrahedra
-strongly accumulating mvf (npts = 6): 420178 multivectors (accumulating: 423846), 420178 dual multivectors; exit cells 0, entrance cells 6974; 82670 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 30.7 s, strong mvf 3.7 s)
-mvf: 420178 multivectors, max tets per mv 113 (170.7 s)
+strongly accumulating mvf (npts = 6): 420178 multivectors (accumulating: 423846), 420178 dual multivectors; exit cells 0, entrance cells 6974; 82670 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 30.3 s, strong mvf 3.6 s)
+mvf: 420178 multivectors, max tets per mv 113 (168.0 s)
 Morse sets: 4 (1.9 s), Conley indices (0.7 s)
   M1   tets=25296   CI=[1, 1, 0, 0]   eqs=Int64[]      (index Int64[]) knot pts 400/400
   M2   tets=40      CI=[0, 1, 0, 0]   eqs=[1]          (index [1]) knot pts 0/400
@@ -284,36 +214,22 @@ multivectors with tets in several regions: 0
   M2: regions [21], tet barycenter |F| range 0.416-0.416
   M3: regions [22], tet barycenter |F| range 1.033-1.033
   M4: regions [23], tet barycenter |F| range 1.033-1.033
->>> done in 210.8 s
+>>> done in 206.2 s
 
->>> KNOT_BETA=-0.6 KNOT_C=10 KNOT_L=1 KNOT_PQ=2,1 KNOT_R=0.8 knot3d/runs/stage1.jl eps=0.3 shells=2.0:0.08 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 subdir=comparison
-stage 1, (p,q) = (2,1), C = 10.0, eps=0.3 shells=2.0:0.08 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 subdir=comparison
+>>> KNOT_BETA=-0.6 KNOT_C=10 KNOT_L=1 KNOT_PQ=2,1 KNOT_R=0.8 knot3d/runs/morse_decomposition.jl eps=0.3 shells=2.0:0.08 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 name=variant_shell2 subdir=comparison
+Morse decomposition, (p,q) = (2,1), C = 10.0, eps=0.3 shells=2.0:0.08 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 name=variant_shell2 subdir=comparison
 tube eps=0.30 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.3607
 block eq 1 (x=0.806, index 1) a=0.020 b=0.100: 1344 triangles, mixed 0, min |cos| 0.496, maxvol 3.0e-07 (region 21)
 block eq 2 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.316, maxvol 3.0e-07 (region 22)
 block eq 3 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.318, maxvol 3.0e-07 (region 23)
 shell c=2.00 h=0.080: 43180 triangles, max cos(f,n) = -0.9254
-mesh: 493424 tets (tube 29155, rest 464269), 2140339 cells, 17.8 s
-  exterior tets with barycenter |F| in [0.30, 2.00): 282694
-  exterior tets with barycenter |F| in [2.00, Inf): 180722
-multivectors with tets in several regions: 0
-  M1: regions [1], tet barycenter |F| range 0.000-0.296
-  M2: regions [21], tet barycenter |F| range 0.416-0.416
-  M3: regions [22], tet barycenter |F| range 1.033-1.033
-  M4: regions [23], tet barycenter |F| range 1.033-1.033
-stage 1, (p,q) = (2,1), C = 10.0, eps=0.3 shells=2.0:0.08 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 subdir=comparison
-tube eps=0.30 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.3607
-block eq 1 (x=0.806, index 1) a=0.020 b=0.100: 1344 triangles, mixed 0, min |cos| 0.496, maxvol 3.0e-07 (region 21)
-block eq 2 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.316, maxvol 3.0e-07 (region 22)
-block eq 3 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.318, maxvol 3.0e-07 (region 23)
-shell c=2.00 h=0.080: 43180 triangles, max cos(f,n) = -0.9254
-mesh: 493424 tets (tube 29155, rest 464269), 2140339 cells, 17.8 s
+mesh: 493424 tets (tube 29155, rest 464269), 2140339 cells, 15.9 s
   exterior tets with barycenter |F| in [0.30, 2.00): 282694
   exterior tets with barycenter |F| in [2.00, Inf): 180722
 complex: 2140339 cells, 493424 tetrahedra
-strongly accumulating mvf (npts = 6): 454701 multivectors (accumulating: 458241), 454701 dual multivectors; exit cells 0, entrance cells 5486; 77446 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 33.6 s, strong mvf 4.0 s)
-mvf: 454701 multivectors, max tets per mv 75 (184.5 s)
-Morse sets: 4 (2.2 s), Conley indices (0.4 s)
+strongly accumulating mvf (npts = 6): 454701 multivectors (accumulating: 458241), 454701 dual multivectors; exit cells 0, entrance cells 5486; 77446 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 32.9 s, strong mvf 3.9 s)
+mvf: 454701 multivectors, max tets per mv 75 (182.8 s)
+Morse sets: 4 (2.0 s), Conley indices (0.6 s)
   M1   tets=25202   CI=[1, 1, 0, 0]   eqs=Int64[]      (index Int64[]) knot pts 400/400
   M2   tets=75      CI=[0, 1, 0, 0]   eqs=[1]          (index [1]) knot pts 0/400
   M3   tets=64      CI=[0, 0, 1, 0]   eqs=[2]          (index [2]) knot pts 0/400
@@ -327,36 +243,22 @@ multivectors with tets in several regions: 0
   M2: regions [21], tet barycenter |F| range 0.416-0.416
   M3: regions [22], tet barycenter |F| range 1.033-1.033
   M4: regions [23], tet barycenter |F| range 1.033-1.033
->>> done in 226.5 s
+>>> done in 222.1 s
 
->>> KNOT_BETA=-0.6 KNOT_C=10 KNOT_L=1 KNOT_PQ=2,1 KNOT_R=0.8 knot3d/runs/stage1.jl eps=0.25 shells=1.5:0.08 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 subdir=comparison
-stage 1, (p,q) = (2,1), C = 10.0, eps=0.25 shells=1.5:0.08 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 subdir=comparison
+>>> KNOT_BETA=-0.6 KNOT_C=10 KNOT_L=1 KNOT_PQ=2,1 KNOT_R=0.8 knot3d/runs/morse_decomposition.jl eps=0.25 shells=1.5:0.08 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 name=variant_eps0.25 subdir=comparison
+Morse decomposition, (p,q) = (2,1), C = 10.0, eps=0.25 shells=1.5:0.08 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 name=variant_eps0.25 subdir=comparison
 tube eps=0.25 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.3000
 block eq 1 (x=0.806, index 1) a=0.020 b=0.100: 1344 triangles, mixed 0, min |cos| 0.496, maxvol 3.0e-07 (region 21)
 block eq 2 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.316, maxvol 3.0e-07 (region 22)
 block eq 3 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.318, maxvol 3.0e-07 (region 23)
 shell c=1.50 h=0.080: 38064 triangles, max cos(f,n) = -0.8821
-mesh: 476187 tets (tube 34952, rest 441235), 2065545 cells, 16.9 s
-  exterior tets with barycenter |F| in [0.25, 1.50): 275667
-  exterior tets with barycenter |F| in [1.50, Inf): 164628
-multivectors with tets in several regions: 0
-  M1: regions [1], tet barycenter |F| range 0.001-0.247
-  M2: regions [21], tet barycenter |F| range 0.416-0.416
-  M3: regions [22], tet barycenter |F| range 1.033-1.033
-  M4: regions [23], tet barycenter |F| range 1.033-1.033
-stage 1, (p,q) = (2,1), C = 10.0, eps=0.25 shells=1.5:0.08 blocks=0.02:0.1,0.04:0.1,0.04:0.1 blockvol=3e-7 strong=1 npts=6 subdir=comparison
-tube eps=0.25 nu=150 nv=16: 4800 triangles, max cos(f,n) = -0.3000
-block eq 1 (x=0.806, index 1) a=0.020 b=0.100: 1344 triangles, mixed 0, min |cos| 0.496, maxvol 3.0e-07 (region 21)
-block eq 2 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.316, maxvol 3.0e-07 (region 22)
-block eq 3 (x=-0.336, index 2) a=0.040 b=0.100: 1632 triangles, mixed 0, min |cos| 0.318, maxvol 3.0e-07 (region 23)
-shell c=1.50 h=0.080: 38064 triangles, max cos(f,n) = -0.8821
-mesh: 476187 tets (tube 34952, rest 441235), 2065545 cells, 16.9 s
+mesh: 476187 tets (tube 34952, rest 441235), 2065545 cells, 15.1 s
   exterior tets with barycenter |F| in [0.25, 1.50): 275667
   exterior tets with barycenter |F| in [1.50, Inf): 164628
 complex: 2065545 cells, 476187 tetrahedra
-strongly accumulating mvf (npts = 6): 433753 multivectors (accumulating: 437631), 433753 dual multivectors; exit cells 0, entrance cells 5642; 84868 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 31.4 s, strong mvf 3.8 s)
-mvf: 433753 multivectors, max tets per mv 356 (177.8 s)
-Morse sets: 4 (2.2 s), Conley indices (0.4 s)
+strongly accumulating mvf (npts = 6): 433753 multivectors (accumulating: 437631), 433753 dual multivectors; exit cells 0, entrance cells 5642; 84868 couplings; rounds K = 2; all conditions verified: true; disconnected multivectors: 0 (transitions 31.6 s, strong mvf 3.8 s)
+mvf: 433753 multivectors, max tets per mv 356 (174.4 s)
+Morse sets: 4 (1.9 s), Conley indices (0.9 s)
   M1   tets=32254   CI=[1, 1, 0, 0]   eqs=Int64[]      (index Int64[]) knot pts 400/400
   M2   tets=23      CI=[0, 1, 0, 0]   eqs=[1]          (index [1]) knot pts 0/400
   M3   tets=49      CI=[0, 0, 1, 0]   eqs=[2]          (index [2]) knot pts 0/400
@@ -370,4 +272,4 @@ multivectors with tets in several regions: 0
   M2: regions [21], tet barycenter |F| range 0.416-0.416
   M3: regions [22], tet barycenter |F| range 1.033-1.033
   M4: regions [23], tet barycenter |F| range 1.033-1.033
->>> done in 219.2 s
+>>> done in 213.4 s
