@@ -5,14 +5,14 @@ of the paper (Thorpe and Wanner, *Global dynamics via multivector fields on Lefs
 [top-level README](../README.md)).
 
 The example is the van der Pol oscillator, system (3) of the paper with μ = 1. Its only equilibrium is an unstable
-focus which rotates faster than it expands, and on a triangulation which is not adapted to the flow, the
-flow-induced multivector field consists of a single multivector which contains everything. The remedy is to build
-numerical knowledge about the flow into the triangulation. The region X is bounded by a periodic orbit of a rotated
-vector field, further periodic orbits of rotated vector fields serve as *firewalls*, and arcs of rotated orbits serve
-as *dams*. On this triangulation, the finest strongly accumulating multivector field (Theorem 4.22, computed by
-`create_strong_mvf` of ConleyDynamics.jl) has exactly two Morse sets, the unstable equilibrium and an annulus around
-the limit cycle. For the annulus, all hypotheses of the periodic-orbit theorem (Theorem 5.10) are verified, up to the
-sampling of the vector field.
+focus which rotates faster than it expands, and on a triangulation which is not adapted to the flow, the finest
+strongly accumulating multivector field consists of a single multivector which contains everything. The remedy is to
+build numerical knowledge about the flow into the triangulation. The region X is bounded by a periodic orbit of a
+rotated vector field, further periodic orbits of rotated vector fields serve as *firewalls*, and arcs of rotated
+orbits serve as *dams*. On this triangulation, the finest strongly accumulating multivector field (Theorem 4.22,
+computed by `create_strong_mvf` of ConleyDynamics.jl) has exactly two Morse sets, the unstable equilibrium and an
+annulus around the limit cycle. For the annulus, all hypotheses of the periodic-orbit theorem (Theorem 5.10) are
+verified, up to the sampling of the vector field.
 
 <p align="center">
   <img src="results/vdp_a1.png" width="420"
