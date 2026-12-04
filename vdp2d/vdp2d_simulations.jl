@@ -54,7 +54,9 @@
 #             final_strong also results/export_final_strong/)
 #   final_strong_nt
 #             The robustness run: final_strong with the stricter edge test
-#             planar_nontransverse_edges in both directions.
+#             planar_nontransverse_edges in both directions. It also
+#             computes the field with the standard edge test on the same
+#             triangulation and compares the two fields directly.
 #             Output: results/final_strong_nt.txt
 #
 # The refined runs need about 4.2 GB of memory.

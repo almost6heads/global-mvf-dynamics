@@ -135,7 +135,7 @@ Morse sets: 2 (3 s)
   connection: Morse set 2 -> Morse set 1
 total time: 548 s
 === task final_strong_nt
-# vdp2d_simulations.jl, task final_strong_nt, 2026-12-03 18:08, Julia 1.13.4, 4 threads
+# vdp2d_simulations.jl, task final_strong_nt, 2026-12-03 21:44, Julia 1.13.4, 4 threads
 configuration: (mu = 1.0, eout = 0.2, ein = [-0.46, -0.4], enest = [-0.02, 0.02], dams = true, efr = 0.5, r0 = 0.02, h = 0.02, efine = 0.01, emax = 0.1, fine = 0.15, theta = 0.3, strong = true, nontransverse = true)
 boundary of X:
   alpha +0.2: crosses the ray at x = 2.89523, 991 vertices (spacing 0.02), entrance, margins edge 0.1076 vertex 0.1044, encloses the cycle: true
@@ -149,7 +149,7 @@ dams:
   annulus -0.4 -> -0.02: beta -0.0100, 2192 points (spacing 0.005, length 10.956), entrance, margins edge 0.0047 vertex 0.0098 start 0.0142; downstream firewall still exit
   annulus +0.2 -> +0.02: beta +0.0100, 848 points (spacing 0.005, length 4.233), exit, margins edge 0.0049 vertex 0.0047 start 0.0117; downstream firewall still entrance
   inner dam: equilibrium (r0 = 0.02) -> -0.46: beta -0.2300, 95 points (spacing 0.005, length 0.469), entrance, margins edge 0.0957 vertex 0.2387
-triangulation: 122727 vertices, 367077 edges, 244351 triangles (curves 2 s, mesh 37 s)
+triangulation: 122727 vertices, 367077 edges, 244351 triangles (curves 3 s, mesh 39 s)
 boundary of X: 1101 edges (110 vertices inserted), on Gamma_0.2: true; entrance margins: edges 0.1059, vertices 0.1044; two-sided edges: 0
   firewall alpha -0.46 (exit): 105 mesh edges, violations: edges 0, vertices 0
   firewall alpha -0.4 (exit): 409 mesh edges, violations: edges 0, vertices 0
@@ -160,9 +160,10 @@ boundary of X: 1101 edges (110 vertices inserted), on Gamma_0.2: true; entrance 
   dam beta +0.0100: 1041 mesh edges, violations: edges 0, vertices 0
   dam beta -0.2300: 99 mesh edges, violations: edges 0, vertices 0
 strongly accumulating multivector field: 243041 nontrivial multivectors (accumulating: 243041), 243041 nontrivial dual multivectors; exit cells 0, entrance cells 2202; 2620 couplings; rounds of the iteration K = 1; all conditions verified: true; disconnected multivectors: 0 (7 s)
+comparison with the standard edge test on the same triangulation: cells with different forward transitions: 222, with different backward transitions: 222, multivector field identical: true, dual multivector field identical: true (4 s)
 multivector field: 734155 cells, 243041 multivectors (with one triangle: 241888, with two: 1152, more: 1); largest [159, 2, 2, 2, 2] triangles; the equilibrium's: 159 triangles (7 s)
   largest multivector other than the equilibrium's: 2 triangles
-Morse sets: 2 (1 s)
+Morse sets: 2 (2 s)
   1: 54748 triangles, 167560 cells, Conley index over GF(2) 1,1,0; distance from the equilibrium 1.512 to 2.914, largest distance from the limit cycle 0.089; contains the limit cycle (400 of 400 points)
   2: 159 triangles, 439 cells, Conley index over GF(2) 0,0,1; distance from the equilibrium 0.002 to 0.045, largest distance from the limit cycle 1.531; contains the equilibrium
   connection: Morse set 2 -> Morse set 1
@@ -174,4 +175,4 @@ C: 54607 multivectors (largest 2 triangles); 160505 edges of G_C, 10600 (6.6%) o
   angular partition, p = 8: sizes [5460, 3151, 11144, 7581, 4772, 3131, 11800, 7568]; (C2) true, (C3) true, (C4) true
 (D): linear Lyapunov function on every brick: smallest v.f/|f| over all samples 0.9995; failing multivectors: 0
 verification of (L), (C1)-(C4), (D): 17 s
-total time: 254 s
+total time: 236 s

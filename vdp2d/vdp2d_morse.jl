@@ -197,6 +197,19 @@ function vdp2d_analyze(blk, cfg; out=print, proof::Bool=false)
                      length(sinfo["entrance cells"]), sinfo["couplings"], rounds, ok,
                      length(rep["disconnected"]), tmvf))
         mvf0 = nothing
+        if cfg.nontransverse
+            # Direct comparison with the standard edge test on the same
+            # triangulation: transitions, multivector field, and dual field
+            t1 = time()
+            fwdS = planar_transitions(lc, coords, vf)
+            bwdS = planar_transitions(lc, coords, z -> -vf(z))
+            mvfS, dualS = create_strong_mvf(lc, fwdS, bwdS)
+            samesets(A, B) = Set(sort.(A)) == Set(sort.(B))      # collections of cell sets
+            ndiff(A, B) = count(k -> sort(A[k]) != sort(B[k]), eachindex(A))   # one list per cell
+            out(@sprintf("comparison with the standard edge test on the same triangulation: cells with different forward transitions: %d, with different backward transitions: %d, multivector field identical: %s, dual multivector field identical: %s (%.0f s)\n",
+                         ndiff(fwd, fwdS), ndiff(bwd, bwdS), samesets(mvf, mvfS), samesets(dual, dualS), time() - t1))
+            fwdS = bwdS = mvfS = dualS = nothing
+        end
     else
         mvf = create_planar_mvf(lc, coords, vf; nontransverse=cfg.nontransverse)
         tmvf = time() - t0
