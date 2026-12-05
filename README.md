@@ -174,7 +174,7 @@ fields.
 
 If you use this code or data, please cite the paper:
 
-    @article{thorpe:wanner:p25a,
+    @article{thorpe:wanner:p26a,
        author = {Justin Thorpe and Thomas Wanner},
        title = {Global dynamics via multivector fields on {L}efschetz complexes},
        journal = {Submitted for publication},
